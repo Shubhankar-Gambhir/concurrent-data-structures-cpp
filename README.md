@@ -15,6 +15,11 @@ LongAdder-style striped), plus three C++20 variants (`std::atomic_ref`,
 `atomic::wait/notify`). Benchmarked across thread counts with cache-line
 padding as a controlled variable.
 
+### [`queue/`](queue/) -- Concurrent MPMC queue (in progress)
+
+Multi-producer / multi-consumer queue variants (mutex baseline, two-lock
+Michael-Scott, lock-free ring). Run the correctness suite with `make test-queue`.
+
 ## Key findings (Intel Xeon Gold 6130, GCC 11, -O2)
 
 | Variant (32 threads) | ops/sec | vs AtomicCounter |

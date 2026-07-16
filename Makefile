@@ -19,6 +19,20 @@ build/test_counter_modern: counter/examples/test_counter_modern.cpp counter/exam
 test-modern: build/test_counter_modern
 	./build/test_counter_modern
 
+# Queue: correctness test
+build/test_queue: queue/examples/test_queue.cpp queue/examples/queue.hpp | build
+	$(CXX) $(CXXFLAGS) queue/examples/test_queue.cpp -o $@
+
+test-queue: build/test_queue
+	./build/test_queue
+
+# Queue: throughput benchmark
+build/bench_queue: queue/benchmarks/bench_queue.cpp queue/examples/queue.hpp | build
+	$(CXX) $(CXXFLAGS) queue/benchmarks/bench_queue.cpp -o $@
+
+bench-queue: build/bench_queue
+	./build/bench_queue
+
 # --- Counter: benchmarks ---
 
 build/bench_counter: counter/benchmarks/bench_counter.cpp counter/examples/counter.hpp | build
