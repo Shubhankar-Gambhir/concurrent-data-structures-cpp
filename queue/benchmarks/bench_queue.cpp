@@ -152,6 +152,7 @@ int main() {
     run_sweep<MutexLinkedQueue<int64_t>>("MutexLinkedQueue");
     run_sweep<MutexLinkedQueuePooled<int64_t>>("MutexLinkedQueuePooled");
     run_sweep<TwoLockQueue<int64_t>>("TwoLockQueue");
+    run_sweep<TwoLockQueuePooled<int64_t>>("TwoLockQueuePooled");
 
     return 0;
 }

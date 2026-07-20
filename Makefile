@@ -1,7 +1,10 @@
 CXX      ?= g++
 CXXFLAGS  = -std=c++17 -O2 -Wall -Wextra -pthread
 
-.PHONY: all test test-modern bench bench-modern clean
+.PHONY: all test test-modern bench bench-modern test-queue bench-queue clean
+
+# All queue variant headers -- listed as prerequisites so editing any one triggers a rebuild.
+QUEUE_HDRS = $(wildcard queue/examples/*.hpp)
 
 all: build/test_counter build/bench_counter
 
@@ -20,14 +23,14 @@ test-modern: build/test_counter_modern
 	./build/test_counter_modern
 
 # Queue: correctness test
-build/test_queue: queue/examples/test_queue.cpp queue/examples/queue.hpp | build
+build/test_queue: queue/examples/test_queue.cpp $(QUEUE_HDRS) | build
 	$(CXX) $(CXXFLAGS) queue/examples/test_queue.cpp -o $@
 
 test-queue: build/test_queue
 	./build/test_queue
 
 # Queue: throughput benchmark
-build/bench_queue: queue/benchmarks/bench_queue.cpp queue/examples/queue.hpp | build
+build/bench_queue: queue/benchmarks/bench_queue.cpp $(QUEUE_HDRS) | build
 	$(CXX) $(CXXFLAGS) queue/benchmarks/bench_queue.cpp -o $@
 
 bench-queue: build/bench_queue
