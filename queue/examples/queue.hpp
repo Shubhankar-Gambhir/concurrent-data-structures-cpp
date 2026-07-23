@@ -10,6 +10,7 @@
 //   mutex_linked_queue_pooled.hpp  -- MutexLinkedQueuePooled<T> 1 lock + node free-list
 //   two_lock_queue.hpp             -- TwoLockQueue<T>          2 locks, linked list
 //   two_lock_queue_pooled.hpp      -- TwoLockQueuePooled<T>    2 locks + shared free-list
+//   two_lock_queue_sharded.hpp     -- TwoLockQueueSharded<T,N> 2 locks + N-shard free-list
 //
 // Acceptance: `make test-queue` -> ALL PASS, clean under -Wall -Wextra.
 
@@ -21,5 +22,6 @@
 #include "mutex_linked_queue_pooled.hpp"
 #include "two_lock_queue.hpp"
 #include "two_lock_queue_pooled.hpp"
+#include "two_lock_queue_sharded.hpp"
 
 #endif  // SYNC_BENCH_QUEUE_HPP

@@ -106,6 +106,7 @@ int main() {
     test_fifo<MutexLinkedQueuePooled<int64_t>>("MutexLinkedPooled", 100'000);
     test_fifo<TwoLockQueue<int64_t>>          ("TwoLockQueue    ", 100'000);
     test_fifo<TwoLockQueuePooled<int64_t>>    ("TwoLockPooled   ", 100'000);
+    test_fifo<TwoLockQueueSharded<int64_t>>   ("TwoLockSharded  ", 100'000);
 
     std::printf("\nMPMC invariant check:\n");
     test_mpmc<MutexQueue<int64_t>>      ("MutexQueue      ", 4, 4, 100'000);
@@ -123,6 +124,9 @@ int main() {
     test_mpmc<TwoLockQueuePooled<int64_t>>("TwoLockPooled   ", 4, 4, 100'000);
     test_mpmc<TwoLockQueuePooled<int64_t>>("TwoLockPooled   ", 1, 8, 100'000);
     test_mpmc<TwoLockQueuePooled<int64_t>>("TwoLockPooled   ", 8, 1, 100'000);
+    test_mpmc<TwoLockQueueSharded<int64_t>>("TwoLockSharded  ", 4, 4, 100'000);
+    test_mpmc<TwoLockQueueSharded<int64_t>>("TwoLockSharded  ", 1, 8, 100'000);
+    test_mpmc<TwoLockQueueSharded<int64_t>>("TwoLockSharded  ", 8, 1, 100'000);
 
     std::printf("\n%s (%d failure%s)\n",
                 g_failures == 0 ? "ALL PASS" : "FAILURES PRESENT",
