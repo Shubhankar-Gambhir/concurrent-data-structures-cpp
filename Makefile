@@ -1,7 +1,7 @@
 CXX      ?= g++
 CXXFLAGS  = -std=c++17 -O2 -Wall -Wextra -pthread
 
-.PHONY: all test test-modern bench bench-modern test-queue bench-queue clean
+.PHONY: all test test-modern bench bench-modern test-queue bench-queue aba-demo clean
 
 # All queue variant headers -- listed as prerequisites so editing any one triggers a rebuild.
 QUEUE_HDRS = $(wildcard queue/examples/*.hpp)
@@ -28,6 +28,13 @@ build/test_queue: queue/examples/test_queue.cpp $(QUEUE_HDRS) | build
 
 test-queue: build/test_queue
 	./build/test_queue
+
+# Queue: standalone ABA reproducer for the naive Treiber free-list (expected to fail)
+build/aba_demo: queue/examples/aba_demo.cpp $(QUEUE_HDRS) | build
+	$(CXX) $(CXXFLAGS) queue/examples/aba_demo.cpp -o $@
+
+aba-demo: build/aba_demo
+	./build/aba_demo
 
 # Queue: throughput benchmark
 build/bench_queue: queue/benchmarks/bench_queue.cpp $(QUEUE_HDRS) | build

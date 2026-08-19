@@ -107,6 +107,10 @@ int main() {
     test_fifo<TwoLockQueue<int64_t>>          ("TwoLockQueue    ", 100'000);
     test_fifo<TwoLockQueuePooled<int64_t>>    ("TwoLockPooled   ", 100'000);
     test_fifo<TwoLockQueueSharded<int64_t>>   ("TwoLockSharded  ", 100'000);
+    test_fifo<TwoLockQueueLFPoolTagged<int64_t>>("TwoLockLFTagged ", 100'000);
+    // LockFreeRing is bounded: with no consumer running, K must stay under Capacity (1024)
+    // or push() correctly returns false forever and the deadline guard trips.
+    test_fifo<LockFreeRing<int64_t>>          ("LockFreeRing    ", 1'000);
 
     std::printf("\nMPMC invariant check:\n");
     test_mpmc<MutexQueue<int64_t>>      ("MutexQueue      ", 4, 4, 100'000);
@@ -127,6 +131,12 @@ int main() {
     test_mpmc<TwoLockQueueSharded<int64_t>>("TwoLockSharded  ", 4, 4, 100'000);
     test_mpmc<TwoLockQueueSharded<int64_t>>("TwoLockSharded  ", 1, 8, 100'000);
     test_mpmc<TwoLockQueueSharded<int64_t>>("TwoLockSharded  ", 8, 1, 100'000);
+    test_mpmc<TwoLockQueueLFPoolTagged<int64_t>>("TwoLockLFTagged ", 4, 4, 100'000);
+    test_mpmc<TwoLockQueueLFPoolTagged<int64_t>>("TwoLockLFTagged ", 1, 8, 100'000);
+    test_mpmc<TwoLockQueueLFPoolTagged<int64_t>>("TwoLockLFTagged ", 8, 1, 100'000);
+    test_mpmc<LockFreeRing<int64_t>>       ("LockFreeRing    ", 4, 4, 100'000);
+    test_mpmc<LockFreeRing<int64_t>>       ("LockFreeRing    ", 1, 8, 100'000);
+    test_mpmc<LockFreeRing<int64_t>>       ("LockFreeRing    ", 8, 1, 100'000);
 
     std::printf("\n%s (%d failure%s)\n",
                 g_failures == 0 ? "ALL PASS" : "FAILURES PRESENT",

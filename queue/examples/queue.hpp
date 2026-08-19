@@ -11,6 +11,11 @@
 //   two_lock_queue.hpp             -- TwoLockQueue<T>          2 locks, linked list
 //   two_lock_queue_pooled.hpp      -- TwoLockQueuePooled<T>    2 locks + shared free-list
 //   two_lock_queue_sharded.hpp     -- TwoLockQueueSharded<T,N> 2 locks + N-shard free-list
+//   two_lock_queue_lf_pool.hpp     -- TwoLockQueueLFPool<T>   2 locks + Treiber pool  [BROKEN: ABA]
+//   two_lock_queue_lf_pool_tagged.hpp -- TwoLockQueueLFPoolTagged<T>  Treiber pool + version tag
+//   lock_free_ring.hpp             -- LockFreeRing<T,Cap>     no locks, bounded, no allocation
+//
+// All variants are unbounded except LockFreeRing, whose push() returns false when full.
 //
 // Acceptance: `make test-queue` -> ALL PASS, clean under -Wall -Wextra.
 
@@ -23,5 +28,8 @@
 #include "two_lock_queue.hpp"
 #include "two_lock_queue_pooled.hpp"
 #include "two_lock_queue_sharded.hpp"
+#include "two_lock_queue_lf_pool.hpp"
+#include "two_lock_queue_lf_pool_tagged.hpp"
+#include "lock_free_ring.hpp"
 
 #endif  // SYNC_BENCH_QUEUE_HPP

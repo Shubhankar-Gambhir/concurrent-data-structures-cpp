@@ -154,6 +154,9 @@ int main() {
     run_sweep<TwoLockQueue<int64_t>>("TwoLockQueue");
     run_sweep<TwoLockQueuePooled<int64_t>>("TwoLockQueuePooled");
     run_sweep<TwoLockQueueSharded<int64_t>>("TwoLockQueueSharded");
+    run_sweep<TwoLockQueueLFPoolTagged<int64_t>>("TwoLockQueueLFPoolTagged");
+    run_sweep<LockFreeRing<int64_t, 1024>>  ("LockFreeRing<1024>");
+    run_sweep<LockFreeRing<int64_t, 65536>> ("LockFreeRing<65536>");
 
     return 0;
 }
