@@ -1,0 +1,11 @@
+variant,payload,n,push,producers,consumers,median_ns,min_ns,max_ns,status
+MutexQueue,array,4096,copy,1,1,3172.40,3100.00,3300.00,OK
+MutexLinkedQueue,array,4096,copy,1,1,3182.90,3100.00,3300.00,OK
+TwoLockQueue,array,4096,copy,1,1,2010.60,2000.00,2100.00,OK
+TwoLockQueueDeferred,array,4096,copy,1,1,1990.60,1900.00,2100.00,OK
+LockFreeRing1024,array,4096,copy,1,1,801.60,800.00,810.00,OK
+MutexQueue,array,4096,copy,15,1,5000.00,4900.00,5100.00,OK
+MutexLinkedQueue,array,4096,copy,15,1,nan,nan,nan,FAIL
+TwoLockQueue,array,4096,copy,15,1,4000.00,3900.00,4100.00,OK
+TwoLockQueueDeferred,array,4096,copy,15,1,3500.04,3400.00,3600.00,OK
+LockFreeRing1024,array,4096,copy,15,1,6000.00,5900.00,6100.00,OK
