@@ -1,7 +1,7 @@
 CXX      ?= g++
 CXXFLAGS  = -std=c++17 -O2 -Wall -Wextra -pthread
 
-.PHONY: all test test-modern bench bench-modern test-queue bench-queue aba-demo clean
+.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue aba-demo clean
 
 # All queue variant headers -- listed as prerequisites so editing any one triggers a rebuild.
 QUEUE_HDRS = $(wildcard queue/examples/*.hpp)
@@ -28,6 +28,19 @@ build/test_queue: queue/examples/test_queue.cpp $(QUEUE_HDRS) | build
 
 test-queue: build/test_queue
 	./build/test_queue
+
+# Queue: the same test under ThreadSanitizer and AddressSanitizer (+UBSan, LeakSanitizer)
+build/test_queue_tsan: queue/examples/test_queue.cpp $(QUEUE_HDRS) | build
+	$(CXX) -std=c++17 -O1 -g -Wall -Wextra -pthread -fsanitize=thread queue/examples/test_queue.cpp -o $@
+
+test-queue-tsan: build/test_queue_tsan
+	./build/test_queue_tsan
+
+build/test_queue_asan: queue/examples/test_queue.cpp $(QUEUE_HDRS) | build
+	$(CXX) -std=c++17 -O1 -g -Wall -Wextra -pthread -fsanitize=address,undefined queue/examples/test_queue.cpp -o $@
+
+test-queue-asan: build/test_queue_asan
+	./build/test_queue_asan
 
 # Queue: standalone ABA reproducer for the naive Treiber free-list (expected to fail)
 build/aba_demo: queue/examples/aba_demo.cpp $(QUEUE_HDRS) | build

@@ -113,6 +113,29 @@ void test_mpmc(const char* name, int producers, int consumers, int64_t K,
                 ok ? "OK" : "FAIL");
 }
 
+// Destroy a queue that still holds items: push K, pop 10, let it go out of scope.
+// Passing here only means it returned; `make test-queue-asan` turns a leaked or
+// doubly freed node into a failure.
+template <typename Queue, typename T>
+void test_destroy_nonempty(const char* name, int64_t K) {
+    bool ok = true;
+    {
+        auto q = std::make_unique<Queue>();
+        const auto deadline = Clock::now() + TIMEOUT;
+        for (int64_t i = 1; ok && i <= K; ++i) {
+            T item = Payload<T>::make(i, 4096);
+            ok = push_retry(*q, item, false, deadline);
+        }
+        for (int64_t i = 1; ok && i <= 10; ++i) {
+            T out{};
+            ok = q->pop(out) && Payload<T>::seq(out) == i;
+        }
+    }
+    if (!ok) ++g_failures;
+    std::printf("  [%s] destroy with %ld items left  %s\n",
+                name, static_cast<long>(K - 10), ok ? "OK" : "FAIL");
+}
+
 // Ring with the default capacity, as a one-parameter template for test_payloads.
 template <typename T> using Ring1024 = LockFreeRing<T, 1024>;
 
@@ -139,6 +162,7 @@ int main() {
     test_fifo<MutexLinkedQueue<int64_t>, int64_t>      ("MutexLinkedQueue", 100'000);
     test_fifo<MutexLinkedQueuePooled<int64_t>, int64_t>("MutexLinkedPooled", 100'000);
     test_fifo<TwoLockQueue<int64_t>, int64_t>          ("TwoLockQueue    ", 100'000);
+    test_fifo<TwoLockQueueDeferred<int64_t>, int64_t>  ("TwoLockDeferred ", 100'000);
     test_fifo<TwoLockQueuePooled<int64_t>, int64_t>    ("TwoLockPooled   ", 100'000);
     test_fifo<TwoLockQueueSharded<int64_t>, int64_t>   ("TwoLockSharded  ", 100'000);
     test_fifo<TwoLockQueueLFPoolTagged<int64_t>, int64_t>("TwoLockLFTagged ", 100'000);
@@ -159,6 +183,9 @@ int main() {
     test_mpmc<TwoLockQueue<int64_t>, int64_t>    ("TwoLockQueue    ", 4, 4, 100'000);
     test_mpmc<TwoLockQueue<int64_t>, int64_t>    ("TwoLockQueue    ", 1, 8, 100'000);
     test_mpmc<TwoLockQueue<int64_t>, int64_t>    ("TwoLockQueue    ", 8, 1, 100'000);
+    test_mpmc<TwoLockQueueDeferred<int64_t>, int64_t>("TwoLockDeferred ", 4, 4, 100'000);
+    test_mpmc<TwoLockQueueDeferred<int64_t>, int64_t>("TwoLockDeferred ", 1, 8, 100'000);
+    test_mpmc<TwoLockQueueDeferred<int64_t>, int64_t>("TwoLockDeferred ", 8, 1, 100'000);
     test_mpmc<TwoLockQueuePooled<int64_t>, int64_t>("TwoLockPooled   ", 4, 4, 100'000);
     test_mpmc<TwoLockQueuePooled<int64_t>, int64_t>("TwoLockPooled   ", 1, 8, 100'000);
     test_mpmc<TwoLockQueuePooled<int64_t>, int64_t>("TwoLockPooled   ", 8, 1, 100'000);
@@ -176,7 +203,12 @@ int main() {
     test_payloads<MutexQueue>      ("MutexQueue      ", 10'000);
     test_payloads<MutexLinkedQueue>("MutexLinkedQueue", 10'000);
     test_payloads<TwoLockQueue>    ("TwoLockQueue    ", 10'000);
+    test_payloads<TwoLockQueueDeferred>("TwoLockDeferred ", 10'000);
     test_payloads<Ring1024>        ("LockFreeRing    ", 1'000);
+
+    std::printf("\nDestroy with items still queued (leaks/double frees: run under ASan):\n");
+    test_destroy_nonempty<TwoLockQueueDeferred<int64_t>, int64_t>("TwoLockDeferred ", 1'000);
+    test_destroy_nonempty<TwoLockQueueDeferred<std::string>, std::string>("TwoLockDeferred ", 1'000);
 
     std::printf("\n%s (%d failure%s)\n",
                 g_failures == 0 ? "ALL PASS" : "FAILURES PRESENT",

@@ -3,7 +3,7 @@
 // Each variant satisfies the same contract:
 //   bool push(const T& v);   // enqueue; returns false only when full (bounded variants)
 //   bool push(T&& v);        // same, moving v in (Part 3 variants: MutexQueue,
-//                            // MutexLinkedQueue, TwoLockQueue, LockFreeRing)
+//                            // MutexLinkedQueue, TwoLockQueue[Deferred], LockFreeRing)
 //   bool pop(T& out);        // dequeue into out; returns false when empty
 //
 // payload.hpp holds the payload types (int64_t, Bytes<N>, std::string) used by the
@@ -14,6 +14,7 @@
 //   mutex_linked_queue.hpp         -- MutexLinkedQueue<T>      1 lock, linked list
 //   mutex_linked_queue_pooled.hpp  -- MutexLinkedQueuePooled<T> 1 lock + node free-list
 //   two_lock_queue.hpp             -- TwoLockQueue<T>          2 locks, linked list
+//   two_lock_queue_deferred.hpp    -- TwoLockQueueDeferred<T>  2 locks, value moved out after unlock
 //   two_lock_queue_pooled.hpp      -- TwoLockQueuePooled<T>    2 locks + shared free-list
 //   two_lock_queue_sharded.hpp     -- TwoLockQueueSharded<T,N> 2 locks + N-shard free-list
 //   two_lock_queue_lf_pool.hpp     -- TwoLockQueueLFPool<T>   2 locks + Treiber pool  [BROKEN: ABA]
@@ -32,6 +33,7 @@
 #include "mutex_linked_queue.hpp"
 #include "mutex_linked_queue_pooled.hpp"
 #include "two_lock_queue.hpp"
+#include "two_lock_queue_deferred.hpp"
 #include "two_lock_queue_pooled.hpp"
 #include "two_lock_queue_sharded.hpp"
 #include "two_lock_queue_lf_pool.hpp"
