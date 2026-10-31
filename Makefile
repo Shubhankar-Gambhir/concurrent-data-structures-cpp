@@ -1,7 +1,7 @@
 CXX      ?= g++
 CXXFLAGS  = -std=c++17 -O2 -Wall -Wextra -pthread
 
-.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue aba-demo clean
+.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue bench-queue-smoke bench-queue-elision aba-demo clean
 
 # All queue variant headers -- listed as prerequisites so editing any one triggers a rebuild.
 QUEUE_HDRS = $(wildcard queue/examples/*.hpp)
@@ -50,11 +50,35 @@ aba-demo: build/aba_demo
 	./build/aba_demo
 
 # Queue: throughput benchmark
+# -static-libstdc++ pins the compiler's own runtime: std::string's out-of-line code
+# lives in libstdc++.so, and the conda envs all rpath to the newest (15.2) one.
 build/bench_queue: queue/benchmarks/bench_queue.cpp $(QUEUE_HDRS) | build
-	$(CXX) $(CXXFLAGS) queue/benchmarks/bench_queue.cpp -o $@
+	$(CXX) $(CXXFLAGS) queue/benchmarks/bench_queue.cpp -static-libstdc++ -o $@
 
 bench-queue: build/bench_queue
-	./build/bench_queue
+	./build/bench_queue --payload int64
+
+# Smoke: every payload configuration, variant and mix with tiny counts; all 315 rows OK.
+SMOKE = --iters 2000 --runs 1
+bench-queue-smoke: build/bench_queue
+	./build/bench_queue --payload int64 $(SMOKE) > build/smoke.csv
+	for p in array string string-move; do for n in 8 4096; do \
+	    ./build/bench_queue --payload $$p --n $$n $(SMOKE) | tail -n +2 >> build/smoke.csv || exit 1; \
+	done; done
+	@awk -F, 'NR > 1 { rows++; if ($$NF != "OK") bad++ } \
+	    END { printf "smoke: %d rows, %d not OK\n", rows, bad; exit (rows != 315 || bad > 0) }' build/smoke.csv
+
+# Elision guard: at 1x1 a 4 KB payload must cost > 2x an 8-byte one for every variant,
+# or the compiler has dropped part of the copy.
+ELISION = --payload array --mix 1x1 --iters 200000 --runs 3
+bench-queue-elision: build/bench_queue
+	./build/bench_queue $(ELISION) --n 8 > build/elision8.csv
+	./build/bench_queue $(ELISION) --n 4096 > build/elision4096.csv
+	@awk -F, 'FNR == 1 { next } NR == FNR { a[$$1] = $$7; next } \
+	    { r = (a[$$1] > 0) ? $$7 / a[$$1] : 0; rows++; \
+	      printf "%-22s n=8 %8.1f ns  n=4096 %8.1f ns  x%.1f\n", $$1, a[$$1], $$7, r; \
+	      if (!(r > 2)) bad++ } \
+	    END { exit (rows != 5 || bad > 0) }' build/elision8.csv build/elision4096.csv
 
 # --- Counter: benchmarks ---
 
