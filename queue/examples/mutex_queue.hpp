@@ -19,6 +19,11 @@ public:
         _q.push(v);
         return true;
     }
+    bool push(T&& v) {
+        std::lock_guard l(_m);
+        _q.push(std::move(v));
+        return true;
+    }
     bool pop(T& out) {
         std::lock_guard l(_m);
         if(!_q.empty()) {

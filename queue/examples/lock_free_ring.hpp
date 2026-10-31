@@ -93,6 +93,33 @@ public:
         return true;
     }
 
+    // Same as push(const T&), moving v into the cell. v is only moved from when the
+    // push succeeds, so a caller may retry with the same object after `false`.
+    bool push(T&& v) {
+        Cell* c;
+        size_t pos = _enq.load(std::memory_order_relaxed);
+        for (;;) {
+            c = &_buf[pos & MASK];
+            size_t seq = c->seq.load(std::memory_order_acquire);
+            // Signed difference: `pos` and `seq` both wrap, the difference does not.
+            intptr_t diff = static_cast<intptr_t>(seq) - static_cast<intptr_t>(pos);
+            if (diff == 0) {
+                // Cell is free and it is our turn -- try to claim ticket `pos`.
+                if (_enq.compare_exchange_weak(pos, pos + 1, std::memory_order_relaxed))
+                    break;
+                // CAS failed: another producer took this ticket, `pos` was reloaded.
+            } else if (diff < 0) {
+                return false;                                  // full
+            } else {
+                pos = _enq.load(std::memory_order_relaxed);    // stale ticket, re-read
+            }
+        }
+        c->value = std::move(v);
+        // Release: publishes the value to whichever consumer picks up ticket `pos`.
+        c->seq.store(pos + 1, std::memory_order_release);
+        return true;
+    }
+
     bool pop(T& out) {
         Cell* c;
         size_t pos = _deq.load(std::memory_order_relaxed);

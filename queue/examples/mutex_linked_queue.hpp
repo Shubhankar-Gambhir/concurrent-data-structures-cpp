@@ -33,6 +33,14 @@ public:
         return true;
     }
 
+    bool push(T&& v) {
+        NodeNA<T>* n = new NodeNA<T>(std::move(v));
+        std::lock_guard l(_m);
+        tail->next = n;
+        tail = n;
+        return true;
+    }
+
     bool pop(T& out) {
         NodeNA<T>* old;
         {

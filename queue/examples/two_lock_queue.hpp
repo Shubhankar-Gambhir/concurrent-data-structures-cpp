@@ -36,6 +36,14 @@ public:
         return true;
     }
 
+    bool push(T&& v) {
+        Node<T>* n = new Node<T>(std::move(v));
+        std::lock_guard l(_t);
+        tail->next.store(n, std::memory_order_release);
+        tail = n;
+        return true;
+    }
+
     bool pop(T& out) {
         Node<T>* old;
         {

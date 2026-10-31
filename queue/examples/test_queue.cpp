@@ -14,7 +14,10 @@
 #include <chrono>
 #include <cstdint>
 #include <cstdio>
+#include <memory>
+#include <string>
 #include <thread>
+#include <utility>
 #include <vector>
 
 using namespace sync_bench;
@@ -24,25 +27,36 @@ static constexpr auto TIMEOUT = std::chrono::seconds(10);
 
 static int g_failures = 0;
 
+// Push one item, by copy or by move. Retries while the queue is full (bounded
+// variants); push(T&&) only moves on success, so retrying with `item` is safe.
+template <typename Queue, typename T>
+bool push_retry(Queue& q, T& item, bool use_move, Clock::time_point deadline) {
+    for (;;) {
+        if (use_move ? q.push(std::move(item)) : q.push(item)) return true;
+        if (Clock::now() > deadline) return false;
+    }
+}
+
 // Single-threaded FIFO: push 1..K, then pop K times and check order + values.
-template <typename Queue>
-void test_fifo(const char* name, int64_t K) {
-    Queue q;
+// T is the payload type, n its length (strings only); the sequence number rides in
+// the payload (see payload.hpp). Queues live on the heap: a 4 KB-payload ring is
+// too big for a thread stack.
+template <typename Queue, typename T>
+void test_fifo(const char* name, int64_t K, size_t n = 8, bool use_move = false) {
+    auto q = std::make_unique<Queue>();
     const auto deadline = Clock::now() + TIMEOUT;
     bool ok = true;
 
-    for (int64_t i = 1; i <= K; ++i) {
-        while (!q.push(i)) {
-            if (Clock::now() > deadline) { ok = false; break; }
-        }
-        if (!ok) break;
+    for (int64_t i = 1; ok && i <= K; ++i) {
+        T item = Payload<T>::make(i, n);
+        ok = push_retry(*q, item, use_move, deadline);
     }
     for (int64_t i = 1; ok && i <= K; ++i) {
-        int64_t out = -1;
-        if (!q.pop(out) || out != i) { ok = false; break; }
+        T out{};
+        if (!q->pop(out) || Payload<T>::seq(out) != i) { ok = false; break; }
     }
-    int64_t extra = 0;
-    if (ok && q.pop(extra)) ok = false;  // must be empty now
+    T extra{};
+    if (ok && q->pop(extra)) ok = false;  // must be empty now
 
     if (!ok) ++g_failures;
     std::printf("  [%s] single-thread FIFO of %ld  %s\n",
@@ -51,9 +65,10 @@ void test_fifo(const char* name, int64_t K) {
 
 // MPMC invariant: P producers each push 1..K; C consumers drain until every item is
 // consumed. Total count and total sum must match exactly (catches loss + duplication).
-template <typename Queue>
-void test_mpmc(const char* name, int producers, int consumers, int64_t K) {
-    Queue q;
+template <typename Queue, typename T>
+void test_mpmc(const char* name, int producers, int consumers, int64_t K,
+               size_t n = 8, bool use_move = false) {
+    auto q = std::make_unique<Queue>();
     const int64_t total = static_cast<int64_t>(producers) * K;
     const int64_t expected_sum = static_cast<int64_t>(producers) * (K * (K + 1) / 2);
     const auto deadline = Clock::now() + TIMEOUT;
@@ -66,9 +81,9 @@ void test_mpmc(const char* name, int producers, int consumers, int64_t K) {
         pool.emplace_back([&] {
             int64_t local = 0;
             while (consumed.load(std::memory_order_acquire) < total) {
-                int64_t x;
-                if (q.pop(x)) {
-                    local += x;
+                T x{};
+                if (q->pop(x)) {
+                    local += Payload<T>::seq(x);
                     consumed.fetch_add(1, std::memory_order_release);
                 } else if (Clock::now() > deadline) {
                     break;
@@ -80,9 +95,8 @@ void test_mpmc(const char* name, int producers, int consumers, int64_t K) {
     for (int p = 0; p < producers; ++p) {
         pool.emplace_back([&] {
             for (int64_t i = 1; i <= K; ++i) {
-                while (!q.push(i)) {
-                    if (Clock::now() > deadline) return;
-                }
+                T item = Payload<T>::make(i, n);
+                if (!push_retry(*q, item, use_move, deadline)) return;
             }
         });
     }
@@ -99,44 +113,70 @@ void test_mpmc(const char* name, int producers, int consumers, int64_t K) {
                 ok ? "OK" : "FAIL");
 }
 
+// Ring with the default capacity, as a one-parameter template for test_payloads.
+template <typename T> using Ring1024 = LockFreeRing<T, 1024>;
+
+// The Part 3 payload matrix for one variant: Bytes<8>, Bytes<4096>, and strings of
+// length 8 (SSO, no allocation) and 4096, the strings both copied and moved in.
+// fifo_k must stay under 1024 for the ring (no consumer runs during the FIFO push).
+template <template <typename> class Q>
+void test_payloads(const char* name, int64_t fifo_k) {
+    test_fifo<Q<Bytes<8>>, Bytes<8>>      (name, fifo_k);
+    test_fifo<Q<Bytes<4096>>, Bytes<4096>>(name, fifo_k);
+    test_mpmc<Q<Bytes<8>>, Bytes<8>>      (name, 4, 4, 20'000);
+    test_mpmc<Q<Bytes<4096>>, Bytes<4096>>(name, 4, 4, 20'000);
+    for (bool mv : {false, true}) {
+        for (size_t n : {size_t{8}, size_t{4096}}) {
+            test_fifo<Q<std::string>, std::string>(name, fifo_k, n, mv);
+            test_mpmc<Q<std::string>, std::string>(name, 4, 4, 20'000, n, mv);
+        }
+    }
+}
+
 int main() {
     std::printf("Single-threaded FIFO:\n");
-    test_fifo<MutexQueue<int64_t>>      ("MutexQueue      ", 100'000);
-    test_fifo<MutexLinkedQueue<int64_t>>      ("MutexLinkedQueue", 100'000);
-    test_fifo<MutexLinkedQueuePooled<int64_t>>("MutexLinkedPooled", 100'000);
-    test_fifo<TwoLockQueue<int64_t>>          ("TwoLockQueue    ", 100'000);
-    test_fifo<TwoLockQueuePooled<int64_t>>    ("TwoLockPooled   ", 100'000);
-    test_fifo<TwoLockQueueSharded<int64_t>>   ("TwoLockSharded  ", 100'000);
-    test_fifo<TwoLockQueueLFPoolTagged<int64_t>>("TwoLockLFTagged ", 100'000);
+    test_fifo<MutexQueue<int64_t>, int64_t>      ("MutexQueue      ", 100'000);
+    test_fifo<MutexLinkedQueue<int64_t>, int64_t>      ("MutexLinkedQueue", 100'000);
+    test_fifo<MutexLinkedQueuePooled<int64_t>, int64_t>("MutexLinkedPooled", 100'000);
+    test_fifo<TwoLockQueue<int64_t>, int64_t>          ("TwoLockQueue    ", 100'000);
+    test_fifo<TwoLockQueuePooled<int64_t>, int64_t>    ("TwoLockPooled   ", 100'000);
+    test_fifo<TwoLockQueueSharded<int64_t>, int64_t>   ("TwoLockSharded  ", 100'000);
+    test_fifo<TwoLockQueueLFPoolTagged<int64_t>, int64_t>("TwoLockLFTagged ", 100'000);
     // LockFreeRing is bounded: with no consumer running, K must stay under Capacity (1024)
     // or push() correctly returns false forever and the deadline guard trips.
-    test_fifo<LockFreeRing<int64_t>>          ("LockFreeRing    ", 1'000);
+    test_fifo<LockFreeRing<int64_t>, int64_t>          ("LockFreeRing    ", 1'000);
 
     std::printf("\nMPMC invariant check:\n");
-    test_mpmc<MutexQueue<int64_t>>      ("MutexQueue      ", 4, 4, 100'000);
-    test_mpmc<MutexQueue<int64_t>>      ("MutexQueue      ", 1, 8, 100'000);
-    test_mpmc<MutexQueue<int64_t>>      ("MutexQueue      ", 8, 1, 100'000);
-    test_mpmc<MutexLinkedQueue<int64_t>>("MutexLinkedQueue", 4, 4, 100'000);
-    test_mpmc<MutexLinkedQueue<int64_t>>("MutexLinkedQueue", 1, 8, 100'000);
-    test_mpmc<MutexLinkedQueue<int64_t>>("MutexLinkedQueue", 8, 1, 100'000);
-    test_mpmc<MutexLinkedQueuePooled<int64_t>>("MutexLinkedPooled", 4, 4, 100'000);
-    test_mpmc<MutexLinkedQueuePooled<int64_t>>("MutexLinkedPooled", 1, 8, 100'000);
-    test_mpmc<MutexLinkedQueuePooled<int64_t>>("MutexLinkedPooled", 8, 1, 100'000);
-    test_mpmc<TwoLockQueue<int64_t>>    ("TwoLockQueue    ", 4, 4, 100'000);
-    test_mpmc<TwoLockQueue<int64_t>>    ("TwoLockQueue    ", 1, 8, 100'000);
-    test_mpmc<TwoLockQueue<int64_t>>    ("TwoLockQueue    ", 8, 1, 100'000);
-    test_mpmc<TwoLockQueuePooled<int64_t>>("TwoLockPooled   ", 4, 4, 100'000);
-    test_mpmc<TwoLockQueuePooled<int64_t>>("TwoLockPooled   ", 1, 8, 100'000);
-    test_mpmc<TwoLockQueuePooled<int64_t>>("TwoLockPooled   ", 8, 1, 100'000);
-    test_mpmc<TwoLockQueueSharded<int64_t>>("TwoLockSharded  ", 4, 4, 100'000);
-    test_mpmc<TwoLockQueueSharded<int64_t>>("TwoLockSharded  ", 1, 8, 100'000);
-    test_mpmc<TwoLockQueueSharded<int64_t>>("TwoLockSharded  ", 8, 1, 100'000);
-    test_mpmc<TwoLockQueueLFPoolTagged<int64_t>>("TwoLockLFTagged ", 4, 4, 100'000);
-    test_mpmc<TwoLockQueueLFPoolTagged<int64_t>>("TwoLockLFTagged ", 1, 8, 100'000);
-    test_mpmc<TwoLockQueueLFPoolTagged<int64_t>>("TwoLockLFTagged ", 8, 1, 100'000);
-    test_mpmc<LockFreeRing<int64_t>>       ("LockFreeRing    ", 4, 4, 100'000);
-    test_mpmc<LockFreeRing<int64_t>>       ("LockFreeRing    ", 1, 8, 100'000);
-    test_mpmc<LockFreeRing<int64_t>>       ("LockFreeRing    ", 8, 1, 100'000);
+    test_mpmc<MutexQueue<int64_t>, int64_t>      ("MutexQueue      ", 4, 4, 100'000);
+    test_mpmc<MutexQueue<int64_t>, int64_t>      ("MutexQueue      ", 1, 8, 100'000);
+    test_mpmc<MutexQueue<int64_t>, int64_t>      ("MutexQueue      ", 8, 1, 100'000);
+    test_mpmc<MutexLinkedQueue<int64_t>, int64_t>("MutexLinkedQueue", 4, 4, 100'000);
+    test_mpmc<MutexLinkedQueue<int64_t>, int64_t>("MutexLinkedQueue", 1, 8, 100'000);
+    test_mpmc<MutexLinkedQueue<int64_t>, int64_t>("MutexLinkedQueue", 8, 1, 100'000);
+    test_mpmc<MutexLinkedQueuePooled<int64_t>, int64_t>("MutexLinkedPooled", 4, 4, 100'000);
+    test_mpmc<MutexLinkedQueuePooled<int64_t>, int64_t>("MutexLinkedPooled", 1, 8, 100'000);
+    test_mpmc<MutexLinkedQueuePooled<int64_t>, int64_t>("MutexLinkedPooled", 8, 1, 100'000);
+    test_mpmc<TwoLockQueue<int64_t>, int64_t>    ("TwoLockQueue    ", 4, 4, 100'000);
+    test_mpmc<TwoLockQueue<int64_t>, int64_t>    ("TwoLockQueue    ", 1, 8, 100'000);
+    test_mpmc<TwoLockQueue<int64_t>, int64_t>    ("TwoLockQueue    ", 8, 1, 100'000);
+    test_mpmc<TwoLockQueuePooled<int64_t>, int64_t>("TwoLockPooled   ", 4, 4, 100'000);
+    test_mpmc<TwoLockQueuePooled<int64_t>, int64_t>("TwoLockPooled   ", 1, 8, 100'000);
+    test_mpmc<TwoLockQueuePooled<int64_t>, int64_t>("TwoLockPooled   ", 8, 1, 100'000);
+    test_mpmc<TwoLockQueueSharded<int64_t>, int64_t>("TwoLockSharded  ", 4, 4, 100'000);
+    test_mpmc<TwoLockQueueSharded<int64_t>, int64_t>("TwoLockSharded  ", 1, 8, 100'000);
+    test_mpmc<TwoLockQueueSharded<int64_t>, int64_t>("TwoLockSharded  ", 8, 1, 100'000);
+    test_mpmc<TwoLockQueueLFPoolTagged<int64_t>, int64_t>("TwoLockLFTagged ", 4, 4, 100'000);
+    test_mpmc<TwoLockQueueLFPoolTagged<int64_t>, int64_t>("TwoLockLFTagged ", 1, 8, 100'000);
+    test_mpmc<TwoLockQueueLFPoolTagged<int64_t>, int64_t>("TwoLockLFTagged ", 8, 1, 100'000);
+    test_mpmc<LockFreeRing<int64_t>, int64_t>       ("LockFreeRing    ", 4, 4, 100'000);
+    test_mpmc<LockFreeRing<int64_t>, int64_t>       ("LockFreeRing    ", 1, 8, 100'000);
+    test_mpmc<LockFreeRing<int64_t>, int64_t>       ("LockFreeRing    ", 8, 1, 100'000);
+
+    std::printf("\nPayload types (array<char,N>, std::string copy/move):\n");
+    test_payloads<MutexQueue>      ("MutexQueue      ", 10'000);
+    test_payloads<MutexLinkedQueue>("MutexLinkedQueue", 10'000);
+    test_payloads<TwoLockQueue>    ("TwoLockQueue    ", 10'000);
+    test_payloads<Ring1024>        ("LockFreeRing    ", 1'000);
 
     std::printf("\n%s (%d failure%s)\n",
                 g_failures == 0 ? "ALL PASS" : "FAILURES PRESENT",

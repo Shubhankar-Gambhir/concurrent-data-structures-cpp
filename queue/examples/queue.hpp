@@ -2,7 +2,12 @@
 //
 // Each variant satisfies the same contract:
 //   bool push(const T& v);   // enqueue; returns false only when full (bounded variants)
+//   bool push(T&& v);        // same, moving v in (Part 3 variants: MutexQueue,
+//                            // MutexLinkedQueue, TwoLockQueue, LockFreeRing)
 //   bool pop(T& out);        // dequeue into out; returns false when empty
+//
+// payload.hpp holds the payload types (int64_t, Bytes<N>, std::string) used by the
+// tests and the benchmark.
 //
 // One file per variant (this header just pulls them all in):
 //   mutex_queue.hpp                -- MutexQueue<T>            1 lock, std::queue (deque)
@@ -22,6 +27,7 @@
 #ifndef SYNC_BENCH_QUEUE_HPP
 #define SYNC_BENCH_QUEUE_HPP
 
+#include "payload.hpp"
 #include "mutex_queue.hpp"
 #include "mutex_linked_queue.hpp"
 #include "mutex_linked_queue_pooled.hpp"

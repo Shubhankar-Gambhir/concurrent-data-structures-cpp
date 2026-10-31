@@ -5,6 +5,7 @@
 
 #include <atomic>
 #include <cstddef>
+#include <utility>
 
 namespace sync_bench {
 
@@ -16,6 +17,7 @@ struct Node {
     std::atomic<Node*> next{NULL};
     Node() = default;
     explicit Node(const T& v) : value(v) {}
+    explicit Node(T&& v) : value(std::move(v)) {}
 };
 
 // Plain `next` -- for the single-mutex linked queues, where one lock orders everything,
@@ -26,6 +28,7 @@ struct NodeNA {
     NodeNA* next = NULL;
     NodeNA() = default;
     explicit NodeNA(const T& v) : value(v) {}
+    explicit NodeNA(T&& v) : value(std::move(v)) {}
 };
 
 }  // namespace sync_bench
