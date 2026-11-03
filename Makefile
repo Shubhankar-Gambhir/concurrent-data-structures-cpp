@@ -58,6 +58,10 @@ build/bench_queue: queue/benchmarks/bench_queue.cpp $(QUEUE_HDRS) | build
 bench-queue: build/bench_queue
 	./build/bench_queue --payload int64
 
+# Same benchmark at -O3, for the "why not -O3?" spot check (Part 3 methodology).
+build/bench_queue_O3: queue/benchmarks/bench_queue.cpp $(QUEUE_HDRS) | build
+	$(CXX) $(CXXFLAGS:-O2=-O3) queue/benchmarks/bench_queue.cpp -static-libstdc++ -o $@
+
 # Smoke: every payload configuration, variant and mix with tiny counts; all 315 rows OK.
 SMOKE = --iters 2000 --runs 1
 bench-queue-smoke: build/bench_queue

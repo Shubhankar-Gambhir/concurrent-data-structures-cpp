@@ -8,6 +8,11 @@
 #   ITERS, RUNS  override --iters/--runs (dry runs); the tag lands in the file name so a
 #                dry run is never mistaken for a real chunk
 #   SKIP         cells to leave out, e.g. "15x1@4096 8x1@4096" (ARM: backlog won't fit)
+#   SIZES        payload sizes to run (default: all seven)
+#   SOLO=1       run each variant in its own process, so glibc heap state left by one
+#                variant cannot leak into the next (tag -solo)
+#   BIN          benchmark binary (default build/bench_queue; build/bench_queue_O3 -> tag -O3)
+#   GLIBC_TUNABLES is passed through; if it disables heap trimming the tag gets -notrim
 #
 # Output: results/<host>-<sha>-<payload>-n<N>[-<tag>].csv; a chunk whose file already
 # holds every expected row is skipped, so an interrupted sweep resumes where it stopped.
@@ -23,15 +28,19 @@ variant_args=("$@")
 nvariants=5
 [ "${1:-}" = "--variant" ] && nvariants=1
 
-BIN=build/bench_queue
+BIN=${BIN:-build/bench_queue}
 MIXES="1x1 2x2 4x4 8x8 16x16 1x8 8x1 1x15 15x1"
-SIZES="8 64 256 512 1024 2048 4096"
+SIZES=${SIZES:-"8 64 256 512 1024 2048 4096"}
+VARIANTS="MutexQueue MutexLinkedQueue TwoLockQueue TwoLockQueueDeferred LockFreeRing1024"
 host=$(hostname -s)
 sha=$(git rev-parse --short HEAD)
 git diff --quiet HEAD -- queue Makefile || sha="$sha-dirty"
 extra=() tag=""
 [ -n "${ITERS:-}" ] && extra+=(--iters "$ITERS") && tag="$tag-iters$ITERS"
 [ -n "${RUNS:-}" ]  && extra+=(--runs "$RUNS")   && tag="$tag-runs$RUNS"
+case $BIN in *_O3) tag="$tag-O3" ;; esac
+[ "${SOLO:-0}" = 1 ] && tag="$tag-solo"
+case ${GLIBC_TUNABLES:-} in *trim_threshold*) tag="$tag-notrim" ;; esac
 mkdir -p results
 log=results/$host-run.log
 
@@ -50,9 +59,17 @@ chunk() {
     for m in $MIXES; do
         if skipped "$m" "$n"; then echo "$(date -Is)   skip cell $m@$n" >> "$log"; continue; fi
         local nargs=(); [ "$payload" = int64 ] || nargs=(--n "$n")
-        "$BIN" --payload "$payload" "${nargs[@]}" --mix "$m" "${variant_args[@]}" "${extra[@]}" \
-            | tail -n +2 >> "$out.part" \
-            || echo "$(date -Is)   FAIL rows in $m (kept in CSV)" >> "$log"
+        local vsets=("${variant_args[*]}")
+        if [ "${SOLO:-0}" = 1 ] && [ "$nvariants" = 5 ]; then
+            vsets=(); for v in $VARIANTS; do vsets+=("--variant $v"); done
+        fi
+        local vs
+        for vs in "${vsets[@]}"; do
+            # shellcheck disable=SC2086  # $vs is "--variant NAME" or empty, split on purpose
+            "$BIN" --payload "$payload" "${nargs[@]}" --mix "$m" $vs "${extra[@]}" \
+                | tail -n +2 >> "$out.part" \
+                || echo "$(date -Is)   FAIL rows in $m $vs (kept in CSV)" >> "$log"
+        done
     done
     mv "$out.part" "$out"
     echo "$(date -Is) done  $out" >> "$log"
