@@ -30,4 +30,10 @@ code being timed, not a stand-in.
 
 ## Lining up with measured steps
 
-(Filled in after the Xeon sweep.)
+No measured step lines up with the codegen switch. Between N=256 and N=512, where both
+the SSE-to-`rep movsq` switch and the deque one-chunk-per-element rule land, the array
+curves keep their slope (e.g. MutexQueue 4x4: 1053 -> 2040 -> 2896 -> 3109 ns at
+64/256/512/1024). The large steps in the data sit at N >= 2048 and come from the
+allocator (see `../diagnostics-heap-trim.md` and the fan-in perf CSV), not the copy
+instruction. The post should show the listing to explain what the copy costs, not to
+claim a cliff.
