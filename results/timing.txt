@@ -1,0 +1,15 @@
+baseline_secs=1438
+probe_mix_1x1=74
+probe_mix_2x2=237
+probe_mix_4x4=356
+probe_mix_8x8=718
+probe_mix_16x16=2028
+probe_mix_1x8=139
+probe_mix_8x1=1487
+probe_mix_1x15=198
+probe_mix_15x1=4090
+probe4096_secs=9327
+DONE
+sweep_secs=58290
+perf_secs=3090
+SWEEP_DONE
