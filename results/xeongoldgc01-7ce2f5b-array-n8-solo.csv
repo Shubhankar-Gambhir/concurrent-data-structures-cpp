@@ -1,0 +1,11 @@
+variant,payload,n,push,producers,consumers,median_ns,min_ns,max_ns,status
+MutexQueue,array,8,copy,4,4,526.74,499.86,559.29,OK
+MutexLinkedQueue,array,8,copy,4,4,1190.06,1151.65,1205.41,OK
+TwoLockQueue,array,8,copy,4,4,1182.72,1127.88,1201.20,OK
+TwoLockQueueDeferred,array,8,copy,4,4,1025.21,1024.77,1035.76,OK
+LockFreeRing1024,array,8,copy,4,4,481.32,478.94,483.45,OK
+MutexQueue,array,8,copy,15,1,317.82,317.69,318.28,OK
+MutexLinkedQueue,array,8,copy,15,1,523.31,506.88,541.48,OK
+TwoLockQueue,array,8,copy,15,1,1316.67,1244.45,1360.04,OK
+TwoLockQueueDeferred,array,8,copy,15,1,1093.72,1076.30,1184.35,OK
+LockFreeRing1024,array,8,copy,15,1,780.37,464.09,841.16,OK

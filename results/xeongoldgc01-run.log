@@ -41,3 +41,84 @@
 2026-11-02T14:40:04-08:00 done  results/xeongoldgc01-402083a-string-move-n2048.csv
 2026-11-02T14:40:04-08:00 start results/xeongoldgc01-402083a-string-move-n4096.csv
 2026-11-02T16:43:53-08:00 done  results/xeongoldgc01-402083a-string-move-n4096.csv
+2026-11-03T05:58:39-08:00 start results/xeongoldgc01-7ce2f5b-array-n1024-solo.csv
+2026-11-03T06:47:54-08:00 done  results/xeongoldgc01-7ce2f5b-array-n1024-solo.csv
+2026-11-03T06:47:54-08:00 start results/xeongoldgc01-7ce2f5b-array-n2048-solo.csv
+2026-11-03T07:58:13-08:00 done  results/xeongoldgc01-7ce2f5b-array-n2048-solo.csv
+2026-11-03T07:58:13-08:00 start results/xeongoldgc01-7ce2f5b-array-n4096-solo.csv
+2026-11-03T10:39:55-08:00 done  results/xeongoldgc01-7ce2f5b-array-n4096-solo.csv
+2026-11-03T10:39:55-08:00 start results/xeongoldgc01-7ce2f5b-string-n1024-solo.csv
+2026-11-03T11:27:33-08:00 done  results/xeongoldgc01-7ce2f5b-string-n1024-solo.csv
+2026-11-03T11:27:33-08:00 start results/xeongoldgc01-7ce2f5b-string-n2048-solo.csv
+2026-11-03T12:29:26-08:00 done  results/xeongoldgc01-7ce2f5b-string-n2048-solo.csv
+2026-11-03T12:29:26-08:00 start results/xeongoldgc01-7ce2f5b-string-n4096-solo.csv
+2026-11-03T14:26:41-08:00 done  results/xeongoldgc01-7ce2f5b-string-n4096-solo.csv
+2026-11-03T14:26:41-08:00 start results/xeongoldgc01-7ce2f5b-string-move-n1024-solo.csv
+2026-11-03T15:09:01-08:00 done  results/xeongoldgc01-7ce2f5b-string-move-n1024-solo.csv
+2026-11-03T15:09:01-08:00 start results/xeongoldgc01-7ce2f5b-string-move-n2048-solo.csv
+2026-11-03T16:02:12-08:00 done  results/xeongoldgc01-7ce2f5b-string-move-n2048-solo.csv
+2026-11-03T16:02:12-08:00 start results/xeongoldgc01-7ce2f5b-string-move-n4096-solo.csv
+2026-11-03T17:47:06-08:00 done  results/xeongoldgc01-7ce2f5b-string-move-n4096-solo.csv
+2026-11-03T17:47:06-08:00 start results/xeongoldgc01-7ce2f5b-array-n1024-solo-notrim.csv
+2026-11-03T18:32:18-08:00 done  results/xeongoldgc01-7ce2f5b-array-n1024-solo-notrim.csv
+2026-11-03T18:32:18-08:00 start results/xeongoldgc01-7ce2f5b-array-n2048-solo-notrim.csv
+2026-11-03T19:25:07-08:00 done  results/xeongoldgc01-7ce2f5b-array-n2048-solo-notrim.csv
+2026-11-03T19:25:07-08:00 start results/xeongoldgc01-7ce2f5b-array-n4096-solo-notrim.csv
+2026-11-03T20:39:04-08:00 done  results/xeongoldgc01-7ce2f5b-array-n4096-solo-notrim.csv
+2026-11-03T20:39:04-08:00 start results/xeongoldgc01-7ce2f5b-string-n1024-solo-notrim.csv
+2026-11-03T21:22:33-08:00 done  results/xeongoldgc01-7ce2f5b-string-n1024-solo-notrim.csv
+2026-11-03T21:22:33-08:00 start results/xeongoldgc01-7ce2f5b-string-n2048-solo-notrim.csv
+2026-11-03T22:09:50-08:00 done  results/xeongoldgc01-7ce2f5b-string-n2048-solo-notrim.csv
+2026-11-03T22:09:50-08:00 start results/xeongoldgc01-7ce2f5b-string-n4096-solo-notrim.csv
+2026-11-03T23:03:07-08:00 done  results/xeongoldgc01-7ce2f5b-string-n4096-solo-notrim.csv
+2026-11-03T23:03:07-08:00 start results/xeongoldgc01-7ce2f5b-string-move-n1024-solo-notrim.csv
+2026-11-03T23:41:52-08:00 done  results/xeongoldgc01-7ce2f5b-string-move-n1024-solo-notrim.csv
+2026-11-03T23:41:52-08:00 start results/xeongoldgc01-7ce2f5b-string-move-n2048-solo-notrim.csv
+2026-11-04T00:23:24-08:00 done  results/xeongoldgc01-7ce2f5b-string-move-n2048-solo-notrim.csv
+2026-11-04T00:23:24-08:00 start results/xeongoldgc01-7ce2f5b-string-move-n4096-solo-notrim.csv
+2026-11-04T01:07:38-08:00 done  results/xeongoldgc01-7ce2f5b-string-move-n4096-solo-notrim.csv
+2026-11-04T01:07:38-08:00 start results/xeongoldgc01-7ce2f5b-array-n8-O3-solo.csv
+2026-11-04T01:07:38-08:00   skip cell 1x1@8
+2026-11-04T01:07:38-08:00   skip cell 2x2@8
+2026-11-04T01:09:25-08:00   skip cell 8x8@8
+2026-11-04T01:09:25-08:00   skip cell 16x16@8
+2026-11-04T01:09:25-08:00   skip cell 1x8@8
+2026-11-04T01:09:25-08:00   skip cell 8x1@8
+2026-11-04T01:09:25-08:00   skip cell 1x15@8
+2026-11-04T01:15:10-08:00 done  results/xeongoldgc01-7ce2f5b-array-n8-O3-solo.csv
+2026-11-04T01:15:10-08:00 start results/xeongoldgc01-7ce2f5b-array-n512-O3-solo.csv
+2026-11-04T01:15:10-08:00   skip cell 1x1@512
+2026-11-04T01:15:10-08:00   skip cell 2x2@512
+2026-11-04T01:18:11-08:00   skip cell 8x8@512
+2026-11-04T01:18:11-08:00   skip cell 16x16@512
+2026-11-04T01:18:11-08:00   skip cell 1x8@512
+2026-11-04T01:18:11-08:00   skip cell 8x1@512
+2026-11-04T01:18:11-08:00   skip cell 1x15@512
+2026-11-04T01:26:43-08:00 done  results/xeongoldgc01-7ce2f5b-array-n512-O3-solo.csv
+2026-11-04T01:26:43-08:00 start results/xeongoldgc01-7ce2f5b-array-n4096-O3-solo.csv
+2026-11-04T01:26:43-08:00   skip cell 1x1@4096
+2026-11-04T01:26:43-08:00   skip cell 2x2@4096
+2026-11-04T01:34:10-08:00   skip cell 8x8@4096
+2026-11-04T01:34:10-08:00   skip cell 16x16@4096
+2026-11-04T01:34:10-08:00   skip cell 1x8@4096
+2026-11-04T01:34:10-08:00   skip cell 8x1@4096
+2026-11-04T01:34:10-08:00   skip cell 1x15@4096
+2026-11-04T02:25:28-08:00 done  results/xeongoldgc01-7ce2f5b-array-n4096-O3-solo.csv
+2026-11-04T02:25:28-08:00 start results/xeongoldgc01-7ce2f5b-array-n8-solo.csv
+2026-11-04T02:25:28-08:00   skip cell 1x1@8
+2026-11-04T02:25:28-08:00   skip cell 2x2@8
+2026-11-04T02:27:13-08:00   skip cell 8x8@8
+2026-11-04T02:27:13-08:00   skip cell 16x16@8
+2026-11-04T02:27:13-08:00   skip cell 1x8@8
+2026-11-04T02:27:13-08:00   skip cell 8x1@8
+2026-11-04T02:27:13-08:00   skip cell 1x15@8
+2026-11-04T02:33:05-08:00 done  results/xeongoldgc01-7ce2f5b-array-n8-solo.csv
+2026-11-04T02:33:05-08:00 start results/xeongoldgc01-7ce2f5b-array-n512-solo.csv
+2026-11-04T02:33:05-08:00   skip cell 1x1@512
+2026-11-04T02:33:05-08:00   skip cell 2x2@512
+2026-11-04T02:36:08-08:00   skip cell 8x8@512
+2026-11-04T02:36:08-08:00   skip cell 16x16@512
+2026-11-04T02:36:08-08:00   skip cell 1x8@512
+2026-11-04T02:36:08-08:00   skip cell 8x1@512
+2026-11-04T02:36:08-08:00   skip cell 1x15@512
+2026-11-04T02:44:30-08:00 done  results/xeongoldgc01-7ce2f5b-array-n512-solo.csv

@@ -13,3 +13,7 @@ DONE
 sweep_secs=58290
 perf_secs=3090
 SWEEP_DONE
+rerun_default_secs=42507
+rerun_notrim_secs=26432
+o3_secs=5812
+RERUN_DONE
