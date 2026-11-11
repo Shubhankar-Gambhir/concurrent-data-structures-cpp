@@ -1,0 +1,20 @@
+2026-11-06T09:56:12+00:00 start results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n8-solo.csv
+2026-11-06T10:10:10+00:00 done  results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n8-solo.csv
+2026-11-06T10:10:10+00:00 start results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n64-solo.csv
+2026-11-06T10:27:35+00:00 done  results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n64-solo.csv
+2026-11-06T10:27:35+00:00 start results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n256-solo.csv
+2026-11-06T10:48:14+00:00 done  results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n256-solo.csv
+2026-11-06T10:48:14+00:00 start results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n512-solo.csv
+2026-11-06T11:12:47+00:00 done  results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n512-solo.csv
+2026-11-06T11:12:47+00:00 start results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n1024-solo.csv
+2026-11-06T11:44:13+00:00 done  results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n1024-solo.csv
+2026-11-06T11:44:13+00:00 start results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n2048-solo.csv
+2026-11-06T12:32:28+00:00 done  results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n2048-solo.csv
+2026-11-06T12:32:28+00:00 start results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n4096-solo.csv
+2026-11-06T13:23:17+00:00   skip cell 15x1@4096
+2026-11-06T13:23:17+00:00 done  results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n4096-solo.csv
+2026-11-06T13:23:17+00:00 start results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n1024-solo-notrim.csv
+2026-11-06T13:51:41+00:00 done  results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n1024-solo-notrim.csv
+2026-11-06T13:51:41+00:00 start results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n2048-solo-notrim.csv
+2026-11-06T14:25:44+00:00 done  results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n2048-solo-notrim.csv
+2026-11-06T14:25:44+00:00 start results/ubuntu-24-04-lts-16x64-arm64-2109101-3648233-array-n4096-solo-notrim.csv

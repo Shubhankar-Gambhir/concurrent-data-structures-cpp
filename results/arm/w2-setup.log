@@ -1,0 +1,6 @@
+2026-11-06T10:43:19+00:00 worker2 ip=10.3.32.244
+Warning: Permanently added '10.3.32.244' (ED25519) to the list of known hosts.
+g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+ALL PASS (0 failures)
+smoke: 315 rows, 0 not OK
+LAUNCHED
