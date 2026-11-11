@@ -9,3 +9,8 @@ MutexLinkedQueue,array,4096,copy,15,1,nan,nan,nan,FAIL
 TwoLockQueue,array,4096,copy,15,1,4000.00,3900.00,4100.00,OK
 TwoLockQueueDeferred,array,4096,copy,15,1,3500.04,3400.00,3600.00,OK
 LockFreeRing1024,array,4096,copy,15,1,6000.00,5900.00,6100.00,OK
+MutexQueue,array,4096,copy,8,1,5000.00,4900.00,5100.00,OK
+MutexLinkedQueue,array,4096,copy,8,1,4000.00,3900.00,4100.00,OK
+TwoLockQueue,array,4096,copy,8,1,nan,nan,nan,TIMEOUT
+TwoLockQueueDeferred,array,4096,copy,8,1,3000.00,2900.00,3100.00,OK
+LockFreeRing1024,array,4096,copy,8,1,600.00,590.00,610.00,OK

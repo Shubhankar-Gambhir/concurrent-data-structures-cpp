@@ -22,6 +22,10 @@ def cells(line):
     return [c.strip() for c in line.strip("|").split("|")]
 
 
+def row_for(rows, label):
+    return next(cells(r) for r in rows if cells(r)[0] == label)
+
+
 class ByMix(unittest.TestCase):
     def setUp(self):
         self.rows = render("--by", "mix", "--payload", "array")
@@ -30,16 +34,20 @@ class ByMix(unittest.TestCase):
         self.assertEqual(cells(self.rows[0])[1:], VARIANTS)
 
     def test_fastest_cell_per_row_is_bold(self):
-        r1x1 = cells(self.rows[2])
-        self.assertEqual(r1x1[0], "1P x 1C")
+        r1x1 = row_for(self.rows, "1P x 1C")
         self.assertEqual(r1x1[5], "**801.6**")
         self.assertEqual([c for c in r1x1[1:] if c.startswith("**")], ["**801.6**"])
 
     def test_fail_cell_renders_as_fail(self):
-        r15x1 = cells(self.rows[3])
-        self.assertEqual(r15x1[0], "15P x 1C")
+        r15x1 = row_for(self.rows, "15P x 1C")
         self.assertEqual(r15x1[2], "FAIL")
         self.assertEqual(r15x1[4], "**3500.0**")
+
+
+class Timeout(unittest.TestCase):
+    def test_timeout_cell_renders_as_timeout(self):
+        rows = render("--by", "mix", "--payload", "array")
+        self.assertEqual(row_for(rows, "8P x 1C")[3], "TIMEOUT")
 
 
 class ByN(unittest.TestCase):

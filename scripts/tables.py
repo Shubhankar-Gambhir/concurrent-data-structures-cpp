@@ -28,7 +28,7 @@ def load(paths, payload):
                     continue
                 key = (int(r["n"]), (int(r["producers"]), int(r["consumers"])), r["variant"])
                 ok = r["status"] == "OK" and not math.isnan(float(r["median_ns"]))
-                cells[key] = float(r["median_ns"]) if ok else None
+                cells[key] = float(r["median_ns"]) if ok else (TIMEOUT if r["status"] == "TIMEOUT" else None)
     return cells
 
 
@@ -37,6 +37,7 @@ def mix_label(m):
 
 
 MISSING = object()   # cell not measured (e.g. skipped on ARM), as opposed to FAIL
+TIMEOUT = object()   # run_part3.sh killed the cell after CELL_TIMEOUT seconds
 
 
 def row(label, values):
@@ -46,6 +47,8 @@ def row(label, values):
     for v in values:
         if v is MISSING:
             out.append("")
+        elif v is TIMEOUT:
+            out.append("TIMEOUT")
         elif v is None:
             out.append("FAIL")
         elif v == best:

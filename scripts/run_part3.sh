@@ -13,6 +13,9 @@
 #                variant cannot leak into the next (tag -solo)
 #   BIN          benchmark binary (default build/bench_queue; build/bench_queue_O3 -> tag -O3)
 #   GLIBC_TUNABLES is passed through; if it disables heap trimming the tag gets -notrim
+#   CELL_TIMEOUT seconds per benchmark invocation (default: none). A killed invocation
+#                writes a TIMEOUT row for every variant it had not reported yet, so a
+#                stalled cell costs at most CELL_TIMEOUT instead of the whole run.
 #
 # Output: results/<host>-<sha>-<payload>-n<N>[-<tag>].csv; a chunk whose file already
 # holds every expected row is skipped, so an interrupted sweep resumes where it stopped.
@@ -63,13 +66,27 @@ chunk() {
         if [ "${SOLO:-0}" = 1 ] && [ "$nvariants" = 5 ]; then
             vsets=(); for v in $VARIANTS; do vsets+=("--variant $v"); done
         fi
-        local vs
+        local vs rc tmp=$out.cell
+        local tcmd=(); [ -n "${CELL_TIMEOUT:-}" ] && tcmd=(timeout --signal=KILL "$CELL_TIMEOUT")
         for vs in "${vsets[@]}"; do
+            rc=0
             # shellcheck disable=SC2086  # $vs is "--variant NAME" or empty, split on purpose
-            "$BIN" --payload "$payload" "${nargs[@]}" --mix "$m" $vs "${extra[@]}" \
-                | tail -n +2 >> "$out.part" \
-                || echo "$(date -Is)   FAIL rows in $m $vs (kept in CSV)" >> "$log"
+            "${tcmd[@]}" "$BIN" --payload "$payload" "${nargs[@]}" --mix "$m" $vs "${extra[@]}" \
+                > "$tmp" || rc=$?
+            tail -n +2 "$tmp" >> "$out.part"
+            if [ "$rc" = 124 ] || [ "$rc" = 137 ]; then
+                local v pl=${payload%-move} push=copy p=${m%x*} c=${m#*x}
+                [ "$payload" = string-move ] && push=move
+                for v in $( [ -n "$vs" ] && echo "${vs#--variant }" || echo "$VARIANTS" ); do
+                    grep -q "^$v," "$tmp" && continue
+                    echo "$v,$pl,$( [ "$payload" = int64 ] && echo 8 || echo "$n" ),$push,$p,$c,nan,nan,nan,TIMEOUT" >> "$out.part"
+                done
+                echo "$(date -Is)   TIMEOUT after ${CELL_TIMEOUT}s in $m $vs" >> "$log"
+            elif [ "$rc" != 0 ]; then
+                echo "$(date -Is)   FAIL rows in $m $vs (kept in CSV)" >> "$log"
+            fi
         done
+        rm -f "$tmp"
     done
     mv "$out.part" "$out"
     echo "$(date -Is) done  $out" >> "$log"
