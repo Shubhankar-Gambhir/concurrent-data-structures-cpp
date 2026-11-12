@@ -1,0 +1,8 @@
+2026-11-12T10:10:46+00:00 start results/ubuntu-24-04-lts-16x64-arm64-2262593-78415a6-array-n4096-solo-notrim.csv
+2026-11-12T10:10:46+00:00   skip cell 1x1@4096
+2026-11-12T10:10:46+00:00   skip cell 2x2@4096
+2026-11-12T10:10:46+00:00   skip cell 4x4@4096
+2026-11-12T10:10:46+00:00   skip cell 8x8@4096
+2026-11-12T10:21:24+00:00   FAIL rows in 16x16 --variant TwoLockQueue (kept in CSV)
+2026-11-12T10:32:56+00:00   skip cell 15x1@4096
+2026-11-12T10:32:56+00:00 done  results/ubuntu-24-04-lts-16x64-arm64-2262593-78415a6-array-n4096-solo-notrim.csv

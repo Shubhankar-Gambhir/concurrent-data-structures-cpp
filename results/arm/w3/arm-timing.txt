@@ -1,0 +1,2 @@
+arm_finish_secs=1330
+FINISH_DONE
