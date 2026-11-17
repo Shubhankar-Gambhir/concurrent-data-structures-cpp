@@ -18,7 +18,18 @@ padding as a controlled variable.
 ### [`queue/`](queue/) -- Concurrent MPMC queue (in progress)
 
 Multi-producer / multi-consumer queue variants (mutex baseline, two-lock
-Michael-Scott, lock-free ring). Run the correctness suite with `make test-queue`.
+Michael-Scott, lock-free ring). Run the correctness suite with `make test-queue`
+(`make test-queue-tsan` / `make test-queue-asan` for the sanitizer builds).
+
+Payload-size experiment (blog Part 3): `queue/examples/payload.hpp` holds the
+payload types (`std::array<char, N>`, `std::string`), and
+`queue/examples/two_lock_queue_deferred.hpp` is the two-lock queue that moves the
+popped value out after releasing the head lock. `build/bench_queue --payload
+{int64|array|string|string-move} --n N` runs one configuration and prints CSV;
+`scripts/run_part3.sh` drives the resumable sweeps (see its header for `SOLO`,
+`SIZES`, `SKIP`, `CELL_TIMEOUT` and the glibc-tunables runs), and
+`scripts/tables.py` turns the CSVs into markdown tables. Raw results, the
+heap-trim diagnostic and the Compiler Explorer listings are under `results/`.
 
 ## Key findings (Intel Xeon Gold 6130, GCC 11, -O2)
 
