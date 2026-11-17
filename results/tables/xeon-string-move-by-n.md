@@ -10,6 +10,8 @@
 | 2048 | 2758.5 | 2534.7 | 2334.8 | 2708.4 | **458.1** |
 | 4096 | 3513.1 | 2791.0 | 2895.5 | 2953.8 | **556.5** |
 
+Source: xeongoldgc01-402083a-string-move-n1024.csv, xeongoldgc01-402083a-string-move-n2048.csv, xeongoldgc01-402083a-string-move-n256.csv, xeongoldgc01-402083a-string-move-n4096.csv, xeongoldgc01-402083a-string-move-n512.csv, xeongoldgc01-402083a-string-move-n64.csv, xeongoldgc01-402083a-string-move-n8.csv
+
 **Xeon, string-move, 2P x 2C (ns/item, median)**
 
 | n (bytes) | MutexQueue | MutexLinkedQueue | TwoLockQueue | TwoLockQueueDeferred | LockFreeRing1024 |
@@ -21,6 +23,8 @@
 | 1024 | 2372.7 | 1694.2 | 1558.8 | 1391.3 | **529.2** |
 | 2048 | 2312.0 | 2958.1 | 2180.9 | 1572.8 | **1091.4** |
 | 4096 | 2357.5 | 1629.0 | 4983.5 | 4963.6 | **1093.3** |
+
+Source: xeongoldgc01-402083a-string-move-n1024.csv, xeongoldgc01-402083a-string-move-n2048.csv, xeongoldgc01-402083a-string-move-n256.csv, xeongoldgc01-402083a-string-move-n4096.csv, xeongoldgc01-402083a-string-move-n512.csv, xeongoldgc01-402083a-string-move-n64.csv, xeongoldgc01-402083a-string-move-n8.csv
 
 **Xeon, string-move, 4P x 4C (ns/item, median)**
 
@@ -34,6 +38,8 @@
 | 2048 | 2210.1 | 1872.0 | 3036.4 | 2223.4 | **638.9** |
 | 4096 | 2273.5 | 1848.7 | 5796.3 | 1231.7 | **740.4** |
 
+Source: xeongoldgc01-402083a-string-move-n1024.csv, xeongoldgc01-402083a-string-move-n2048.csv, xeongoldgc01-402083a-string-move-n256.csv, xeongoldgc01-402083a-string-move-n4096.csv, xeongoldgc01-402083a-string-move-n512.csv, xeongoldgc01-402083a-string-move-n64.csv, xeongoldgc01-402083a-string-move-n8.csv
+
 **Xeon, string-move, 8P x 8C (ns/item, median)**
 
 | n (bytes) | MutexQueue | MutexLinkedQueue | TwoLockQueue | TwoLockQueueDeferred | LockFreeRing1024 |
@@ -45,6 +51,8 @@
 | 1024 | 2326.0 | 1928.2 | 1613.6 | 1251.4 | **450.4** |
 | 2048 | 2386.5 | 1884.6 | 2587.7 | 2047.6 | **467.4** |
 | 4096 | 2137.4 | 1802.6 | 5250.2 | 4758.7 | **426.3** |
+
+Source: xeongoldgc01-402083a-string-move-n1024.csv, xeongoldgc01-402083a-string-move-n2048.csv, xeongoldgc01-402083a-string-move-n256.csv, xeongoldgc01-402083a-string-move-n4096.csv, xeongoldgc01-402083a-string-move-n512.csv, xeongoldgc01-402083a-string-move-n64.csv, xeongoldgc01-402083a-string-move-n8.csv
 
 **Xeon, string-move, 16P x 16C (ns/item, median)**
 
@@ -58,6 +66,8 @@
 | 2048 | 2465.2 | 2003.7 | 2831.7 | 2033.5 | **521.7** |
 | 4096 | 2527.6 | 2002.3 | 9214.4 | 8244.4 | **518.1** |
 
+Source: xeongoldgc01-402083a-string-move-n1024.csv, xeongoldgc01-402083a-string-move-n2048.csv, xeongoldgc01-402083a-string-move-n256.csv, xeongoldgc01-402083a-string-move-n4096.csv, xeongoldgc01-402083a-string-move-n512.csv, xeongoldgc01-402083a-string-move-n64.csv, xeongoldgc01-402083a-string-move-n8.csv
+
 **Xeon, string-move, 1P x 8C (ns/item, median)**
 
 | n (bytes) | MutexQueue | MutexLinkedQueue | TwoLockQueue | TwoLockQueueDeferred | LockFreeRing1024 |
@@ -69,6 +79,8 @@
 | 1024 | 6672.8 | 6558.5 | 1857.6 | 2067.2 | **413.7** |
 | 2048 | 6873.1 | 6841.7 | 2197.6 | 2297.6 | **1002.6** |
 | 4096 | 7698.0 | 7443.8 | 2366.9 | 2387.3 | **1182.2** |
+
+Source: xeongoldgc01-402083a-string-move-n1024.csv, xeongoldgc01-402083a-string-move-n2048.csv, xeongoldgc01-402083a-string-move-n256.csv, xeongoldgc01-402083a-string-move-n4096.csv, xeongoldgc01-402083a-string-move-n512.csv, xeongoldgc01-402083a-string-move-n64.csv, xeongoldgc01-402083a-string-move-n8.csv
 
 **Xeon, string-move, 8P x 1C (ns/item, median)**
 
@@ -82,6 +94,8 @@
 | 2048 | 2185.2 | 2828.0 | 2396.8 | 2027.1 | **400.2** |
 | 4096 | 2473.5 | 5616.7 | 5554.6 | 5591.4 | **394.7** |
 
+Source: xeongoldgc01-402083a-string-move-n1024.csv, xeongoldgc01-402083a-string-move-n2048.csv, xeongoldgc01-402083a-string-move-n256.csv, xeongoldgc01-402083a-string-move-n4096.csv, xeongoldgc01-402083a-string-move-n512.csv, xeongoldgc01-402083a-string-move-n64.csv, xeongoldgc01-402083a-string-move-n8.csv
+
 **Xeon, string-move, 1P x 15C (ns/item, median)**
 
 | n (bytes) | MutexQueue | MutexLinkedQueue | TwoLockQueue | TwoLockQueueDeferred | LockFreeRing1024 |
@@ -94,6 +108,8 @@
 | 2048 | 11206.8 | 10849.3 | 2316.6 | 2382.6 | **1152.4** |
 | 4096 | 12703.5 | 11673.4 | 2440.2 | 2459.3 | **1343.8** |
 
+Source: xeongoldgc01-402083a-string-move-n1024.csv, xeongoldgc01-402083a-string-move-n2048.csv, xeongoldgc01-402083a-string-move-n256.csv, xeongoldgc01-402083a-string-move-n4096.csv, xeongoldgc01-402083a-string-move-n512.csv, xeongoldgc01-402083a-string-move-n64.csv, xeongoldgc01-402083a-string-move-n8.csv
+
 **Xeon, string-move, 15P x 1C (ns/item, median)**
 
 | n (bytes) | MutexQueue | MutexLinkedQueue | TwoLockQueue | TwoLockQueueDeferred | LockFreeRing1024 |
@@ -105,3 +121,5 @@
 | 1024 | 1660.4 | 1182.6 | 905.4 | 895.9 | **804.2** |
 | 2048 | 2271.8 | 3213.3 | 962.4 | 2979.4 | **580.4** |
 | 4096 | 2884.3 | 10141.7 | 6020.8 | 9900.7 | **455.5** |
+
+Source: xeongoldgc01-402083a-string-move-n1024.csv, xeongoldgc01-402083a-string-move-n2048.csv, xeongoldgc01-402083a-string-move-n256.csv, xeongoldgc01-402083a-string-move-n4096.csv, xeongoldgc01-402083a-string-move-n512.csv, xeongoldgc01-402083a-string-move-n64.csv, xeongoldgc01-402083a-string-move-n8.csv

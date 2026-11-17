@@ -12,6 +12,8 @@
 | 1P x 15C | 5181.3 | 7098.4 | 900.1 | 851.4 | **456.9** |
 | 15P x 1C | 632.8 | 656.7 | 1019.5 | 1007.1 | **458.4** |
 
+Source: xeongoldgc01-402083a-string-move-n8.csv
+
 **Xeon, string-move, n = 64 bytes (ns/item, median)**
 
 | Mix | MutexQueue | MutexLinkedQueue | TwoLockQueue | TwoLockQueueDeferred | LockFreeRing1024 |
@@ -25,6 +27,8 @@
 | 8P x 1C | 866.1 | 891.6 | 1017.6 | 976.6 | **412.9** |
 | 1P x 15C | 8474.6 | 8930.1 | 1184.3 | 1018.0 | **471.4** |
 | 15P x 1C | 889.9 | 872.3 | 1023.0 | 998.4 | **446.8** |
+
+Source: xeongoldgc01-402083a-string-move-n64.csv
 
 **Xeon, string-move, n = 256 bytes (ns/item, median)**
 
@@ -40,6 +44,8 @@
 | 1P x 15C | 9478.5 | 8948.6 | 1483.0 | 1477.7 | **852.8** |
 | 15P x 1C | 1064.0 | 910.2 | 851.0 | **846.0** | 905.5 |
 
+Source: xeongoldgc01-402083a-string-move-n256.csv
+
 **Xeon, string-move, n = 512 bytes (ns/item, median)**
 
 | Mix | MutexQueue | MutexLinkedQueue | TwoLockQueue | TwoLockQueueDeferred | LockFreeRing1024 |
@@ -53,6 +59,8 @@
 | 8P x 1C | 1373.0 | 1145.8 | 846.5 | 868.6 | **402.3** |
 | 1P x 15C | 10432.5 | 9298.4 | 1469.3 | 1589.9 | **1060.4** |
 | 15P x 1C | 1276.1 | 1077.2 | 905.0 | 936.1 | **829.7** |
+
+Source: xeongoldgc01-402083a-string-move-n512.csv
 
 **Xeon, string-move, n = 1024 bytes (ns/item, median)**
 
@@ -68,6 +76,8 @@
 | 1P x 15C | 10689.5 | 10339.7 | 1966.2 | 2023.6 | **975.2** |
 | 15P x 1C | 1660.4 | 1182.6 | 905.4 | 895.9 | **804.2** |
 
+Source: xeongoldgc01-402083a-string-move-n1024.csv
+
 **Xeon, string-move, n = 2048 bytes (ns/item, median)**
 
 | Mix | MutexQueue | MutexLinkedQueue | TwoLockQueue | TwoLockQueueDeferred | LockFreeRing1024 |
@@ -82,6 +92,8 @@
 | 1P x 15C | 11206.8 | 10849.3 | 2316.6 | 2382.6 | **1152.4** |
 | 15P x 1C | 2271.8 | 3213.3 | 962.4 | 2979.4 | **580.4** |
 
+Source: xeongoldgc01-402083a-string-move-n2048.csv
+
 **Xeon, string-move, n = 4096 bytes (ns/item, median)**
 
 | Mix | MutexQueue | MutexLinkedQueue | TwoLockQueue | TwoLockQueueDeferred | LockFreeRing1024 |
@@ -95,3 +107,5 @@
 | 8P x 1C | 2473.5 | 5616.7 | 5554.6 | 5591.4 | **394.7** |
 | 1P x 15C | 12703.5 | 11673.4 | 2440.2 | 2459.3 | **1343.8** |
 | 15P x 1C | 2884.3 | 10141.7 | 6020.8 | 9900.7 | **455.5** |
+
+Source: xeongoldgc01-402083a-string-move-n4096.csv
