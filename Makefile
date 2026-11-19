@@ -1,7 +1,7 @@
 CXX      ?= g++
 CXXFLAGS  = -std=c++17 -O2 -Wall -Wextra -pthread
 
-.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue bench-queue-smoke bench-queue-elision test-locking test-locking-tsan aba-demo clean
+.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue bench-queue-smoke bench-queue-elision test-locking test-locking-tsan demo-locking aba-demo clean
 
 # All queue variant headers -- listed as prerequisites so editing any one triggers a rebuild.
 QUEUE_HDRS = $(wildcard queue/examples/*.hpp)
@@ -105,6 +105,17 @@ build/test_ranked_mutex_tsan: locking/examples/test_ranked_mutex.cpp $(LOCK_HDRS
 
 test-locking-tsan: build/test_ranked_mutex_tsan
 	./build/test_ranked_mutex_tsan --tsan-subset
+
+# ABBA demo: the same two-mutex program under ThreadSanitizer (std::mutex) and with
+# ranked_mutex checks on; check_abba_demo.sh asserts what each one reports.
+build/abba_tsan: locking/examples/abba_demo.cpp | build
+	$(CXX) -std=c++17 -Wall -Wextra -pthread -O1 -g -fsanitize=thread $< -o $@
+
+build/abba_ranked: locking/examples/abba_demo.cpp $(LOCK_HDRS) | build
+	$(CXX) $(LOCK_FLAGS) -O2 -DUSE_RANKED $< -o $@
+
+demo-locking: build/abba_tsan build/abba_ranked
+	bash locking/examples/check_abba_demo.sh
 
 # --- Counter: benchmarks ---
 
