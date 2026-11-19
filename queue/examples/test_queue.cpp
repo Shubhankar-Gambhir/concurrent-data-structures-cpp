@@ -9,6 +9,7 @@
 // loudly in a few seconds instead of hanging the test forever.
 
 #include "queue.hpp"
+#include "../../locking/ranked_mutex.hpp"
 
 #include <atomic>
 #include <chrono>
@@ -21,6 +22,15 @@
 #include <vector>
 
 using namespace sync_bench;
+
+// The Mutex template parameter must not change the std::mutex queues: same layout as
+// before it existed (a mutex then a deque; two mutexes then two node pointers).
+namespace layout_before {
+struct MutexQueueLayout   { std::mutex m; std::queue<int64_t> q; };
+struct TwoLockQueueLayout { std::mutex h, t; Node<int64_t>* head; Node<int64_t>* tail; };
+}
+static_assert(sizeof(MutexQueue<int64_t>) == sizeof(layout_before::MutexQueueLayout));
+static_assert(sizeof(TwoLockQueue<int64_t>) == sizeof(layout_before::TwoLockQueueLayout));
 
 using Clock = std::chrono::steady_clock;
 static constexpr auto TIMEOUT = std::chrono::seconds(10);
@@ -163,6 +173,8 @@ int main() {
     test_fifo<MutexLinkedQueuePooled<int64_t>, int64_t>("MutexLinkedPooled", 100'000);
     test_fifo<TwoLockQueue<int64_t>, int64_t>          ("TwoLockQueue    ", 100'000);
     test_fifo<TwoLockQueueDeferred<int64_t>, int64_t>  ("TwoLockDeferred ", 100'000);
+    test_fifo<MutexQueue<int64_t, ranked_mutex>, int64_t>  ("MutexQueueRanked", 100'000);
+    test_fifo<TwoLockQueue<int64_t, ranked_mutex>, int64_t>("TwoLockRanked   ", 100'000);
     test_fifo<TwoLockQueuePooled<int64_t>, int64_t>    ("TwoLockPooled   ", 100'000);
     test_fifo<TwoLockQueueSharded<int64_t>, int64_t>   ("TwoLockSharded  ", 100'000);
     test_fifo<TwoLockQueueLFPoolTagged<int64_t>, int64_t>("TwoLockLFTagged ", 100'000);
@@ -186,6 +198,11 @@ int main() {
     test_mpmc<TwoLockQueueDeferred<int64_t>, int64_t>("TwoLockDeferred ", 4, 4, 100'000);
     test_mpmc<TwoLockQueueDeferred<int64_t>, int64_t>("TwoLockDeferred ", 1, 8, 100'000);
     test_mpmc<TwoLockQueueDeferred<int64_t>, int64_t>("TwoLockDeferred ", 8, 1, 100'000);
+    // ranked_mutex (checked in this build): the queues must never break their own ranks.
+    for (auto [p, c] : {std::pair{4, 4}, std::pair{1, 8}, std::pair{8, 1}}) {
+        test_mpmc<MutexQueue<int64_t, ranked_mutex>, int64_t>  ("MutexQueueRanked", p, c, 100'000);
+        test_mpmc<TwoLockQueue<int64_t, ranked_mutex>, int64_t>("TwoLockRanked   ", p, c, 100'000);
+    }
     test_mpmc<TwoLockQueuePooled<int64_t>, int64_t>("TwoLockPooled   ", 4, 4, 100'000);
     test_mpmc<TwoLockQueuePooled<int64_t>, int64_t>("TwoLockPooled   ", 1, 8, 100'000);
     test_mpmc<TwoLockQueuePooled<int64_t>, int64_t>("TwoLockPooled   ", 8, 1, 100'000);

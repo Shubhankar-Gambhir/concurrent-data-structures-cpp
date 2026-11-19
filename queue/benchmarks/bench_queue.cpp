@@ -9,6 +9,9 @@
 //   --variant  MutexQueue MutexLinkedQueue TwoLockQueue TwoLockQueueDeferred
 //              LockFreeRing1024 (default: all five)
 //   --mix      e.g. 15x1 (default: all nine)
+//   --mutex    std (default) | ranked: ranked runs MutexQueue and TwoLockQueue over
+//              locking/ranked_mutex (checked unless built with NDEBUG) and reports them
+//              as MutexQueueRanked / TwoLockQueueRanked; other variants are rejected
 //   string-move = std::string payload pushed with push(T&&) instead of push(const T&)
 //
 // Output: CSV on stdout, one row per (variant, mix):
@@ -16,6 +19,7 @@
 // status is FAIL if any run broke the count/checksum invariant; the exit code is then 1.
 
 #include "../examples/queue.hpp"
+#include "../../locking/ranked_mutex.hpp"
 
 #include <algorithm>
 #include <array>
@@ -46,7 +50,8 @@ static constexpr Mix MIXES[] = {
 struct Options {
     std::string payload;          // int64 | array | string | string-move
     size_t      n = 0;            // payload bytes (array, string)
-    std::string variant;          // empty = all
+    std::string variant;          // empty = all; "...Ranked" internally with --mutex ranked
+    std::string mutex = "std";    // std | ranked
     int         producers = 0;    // 0 = all mixes
     int         consumers = 0;
     long        iters = 1'000'000L;   // items each producer pushes
@@ -54,6 +59,8 @@ struct Options {
 };
 
 template <typename T> using Ring1024 = LockFreeRing<T, 1024>;
+template <typename T> using MutexQueueRanked = MutexQueue<T, ranked_mutex>;
+template <typename T> using TwoLockQueueRanked = TwoLockQueue<T, ranked_mutex>;
 
 // Pin the calling thread to logical core `cpu` (Linux); no-op on macOS.
 void pin_thread([[maybe_unused]] int cpu) {
@@ -198,6 +205,11 @@ bool run_variant(const char* name, const Options& o) {
 template <typename T, bool Move>
 bool run_payload(const Options& o) {
     bool ok = true;
+    if (o.mutex == "ranked") {
+        ok = run_variant<MutexQueueRanked, T, Move>  ("MutexQueueRanked", o)   && ok;
+        ok = run_variant<TwoLockQueueRanked, T, Move>("TwoLockQueueRanked", o) && ok;
+        return ok;
+    }
     ok = run_variant<MutexQueue, T, Move>          ("MutexQueue", o)           && ok;
     ok = run_variant<MutexLinkedQueue, T, Move>    ("MutexLinkedQueue", o)     && ok;
     ok = run_variant<TwoLockQueue, T, Move>        ("TwoLockQueue", o)         && ok;
@@ -223,7 +235,8 @@ static bool run_array(const Options& o) {
 [[noreturn]] static void usage(const char* msg) {
     std::fprintf(stderr, "bench_queue: %s\n"
         "usage: bench_queue --payload {int64|array|string|string-move} [--n N]\n"
-        "                   [--variant NAME] [--mix PxC] [--iters K] [--runs R]\n", msg);
+        "                   [--variant NAME] [--mix PxC] [--iters K] [--runs R]\n"
+        "                   [--mutex std|ranked]\n", msg);
     std::exit(2);
 }
 
@@ -236,6 +249,7 @@ static Options parse(int argc, char** argv) {
         if      (!std::strcmp(a, "--payload")) o.payload = v;
         else if (!std::strcmp(a, "--n"))       o.n = std::strtoul(v, nullptr, 10);
         else if (!std::strcmp(a, "--variant")) o.variant = v;
+        else if (!std::strcmp(a, "--mutex"))   o.mutex = v;
         else if (!std::strcmp(a, "--iters"))   o.iters = std::strtol(v, nullptr, 10);
         else if (!std::strcmp(a, "--runs"))    o.runs = std::atoi(v);
         else if (!std::strcmp(a, "--mix")) {
@@ -248,6 +262,13 @@ static Options parse(int argc, char** argv) {
     if (!o.variant.empty() && std::none_of(std::begin(variants), std::end(variants),
             [&](const char* n) { return o.variant == n; }))
         usage("unknown --variant");
+    if (o.mutex == "ranked") {
+        if (!o.variant.empty() && o.variant != "MutexQueue" && o.variant != "TwoLockQueue")
+            usage("--mutex ranked supports only --variant MutexQueue or TwoLockQueue");
+        if (!o.variant.empty()) o.variant += "Ranked";     // matches the reported name
+    } else if (o.mutex != "std") {
+        usage("--mutex must be std or ranked");
+    }
     if (o.producers != 0 && std::none_of(std::begin(MIXES), std::end(MIXES),
             [&](Mix m) { return m.producers == o.producers && m.consumers == o.consumers; }))
         usage("--mix is not one of the nine mixes");

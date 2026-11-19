@@ -7,11 +7,14 @@
 #include <queue>
 #include <utility>
 
+#include "ranked_slot.hpp"
+
 namespace sync_bench {
 
-template <typename T>
+// Mutex defaults to std::mutex; ranked_mutex (locking/) gets rank 10, name "queue".
+template <typename T, typename Mutex = std::mutex>
 class MutexQueue {
-    std::mutex _m;
+    RankedSlot<Mutex> _m{10, "queue"};
     std::queue<T> _q;
 public:
     bool push(const T& v) {

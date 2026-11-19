@@ -6,6 +6,9 @@
 //                            // MutexLinkedQueue, TwoLockQueue[Deferred], LockFreeRing)
 //   bool pop(T& out);        // dequeue into out; returns false when empty
 //
+// ranked_slot.hpp lets MutexQueue and TwoLockQueue take a Mutex type (std::mutex by
+// default; locking/ranked_mutex.hpp for the lock-rank benchmark).
+//
 // payload.hpp holds the payload types (int64_t, Bytes<N>, std::string) used by the
 // tests and the benchmark.
 //

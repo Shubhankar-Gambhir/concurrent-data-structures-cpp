@@ -12,13 +12,16 @@
 #include <utility>
 
 #include "nodes.hpp"
+#include "ranked_slot.hpp"
 
 namespace sync_bench {
 
-template <typename T>
+// Mutex defaults to std::mutex. With ranked_mutex (locking/), the tail lock ranks above
+// the head lock; push and pop never hold both, so neither ever nests.
+template <typename T, typename Mutex = std::mutex>
 class TwoLockQueue {
-    std::mutex _h;
-    std::mutex _t;
+    RankedSlot<Mutex> _h{10, "queue head"};
+    RankedSlot<Mutex> _t{20, "queue tail"};
     Node<T>* head;
     Node<T>* tail;
 

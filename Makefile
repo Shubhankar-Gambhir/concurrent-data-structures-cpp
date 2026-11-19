@@ -1,10 +1,10 @@
 CXX      ?= g++
 CXXFLAGS  = -std=c++17 -O2 -Wall -Wextra -pthread
 
-.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue bench-queue-smoke bench-queue-elision test-locking test-locking-tsan demo-locking aba-demo clean
+.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue bench-queue-smoke bench-queue-elision test-locking test-locking-tsan demo-locking bench-lock-smoke aba-demo clean
 
 # All queue variant headers -- listed as prerequisites so editing any one triggers a rebuild.
-QUEUE_HDRS = $(wildcard queue/examples/*.hpp)
+QUEUE_HDRS = $(wildcard queue/examples/*.hpp) $(wildcard locking/*.hpp)
 
 all: build/test_counter build/bench_counter
 
@@ -61,6 +61,22 @@ bench-queue: build/bench_queue
 # Same benchmark at -O3, for the "why not -O3?" spot check (Part 3 methodology).
 build/bench_queue_O3: queue/benchmarks/bench_queue.cpp $(QUEUE_HDRS) | build
 	$(CXX) $(CXXFLAGS:-O2=-O3) queue/benchmarks/bench_queue.cpp -static-libstdc++ -o $@
+
+# Lock-rank benchmark builds (locking post): release = -O3 -DNDEBUG, checked = -O3 with
+# ranked_mutex checks on, debug = -Og with checks on.
+build/bench_lock_release: queue/benchmarks/bench_queue.cpp $(QUEUE_HDRS) | build
+	$(CXX) $(LOCK_FLAGS) -O3 -DNDEBUG $< -o $@
+
+build/bench_lock_checked: queue/benchmarks/bench_queue.cpp $(QUEUE_HDRS) | build
+	$(CXX) $(LOCK_FLAGS) -O3 $< -o $@
+
+build/bench_lock_debug: queue/benchmarks/bench_queue.cpp $(QUEUE_HDRS) | build
+	$(CXX) $(LOCK_FLAGS) -Og $< -o $@
+
+LOCK_BENCHES = build/bench_lock_release build/bench_lock_checked build/bench_lock_debug
+
+bench-lock-smoke: $(LOCK_BENCHES)
+	bash locking/examples/check_bench_lock.sh $(LOCK_BENCHES)
 
 # Smoke: every payload configuration, variant and mix with tiny counts; all 315 rows OK.
 SMOKE = --iters 2000 --runs 1
