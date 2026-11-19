@@ -94,9 +94,12 @@ private:
     }
 
 private:
+    // No member initializers on purpose: thread_local storage is zero-initialized, so n
+    // starts at 0 anyway, and a trivial default constructor spares every lock() a check of
+    // a lazy-initialization guard for the thread_local below.
     struct Held {
         const ranked_mutex* m[kMaxHeld];
-        int n = 0;
+        int n;
     };
 
     static Held& held() {

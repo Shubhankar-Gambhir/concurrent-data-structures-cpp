@@ -1,7 +1,7 @@
 CXX      ?= g++
 CXXFLAGS  = -std=c++17 -O2 -Wall -Wextra -pthread
 
-.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue bench-queue-smoke bench-queue-elision test-locking test-locking-tsan demo-locking bench-lock-smoke aba-demo clean
+.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue bench-queue-smoke bench-queue-elision test-locking test-locking-tsan demo-locking codegen-locking bench-lock-smoke aba-demo clean
 
 # All queue variant headers -- listed as prerequisites so editing any one triggers a rebuild.
 QUEUE_HDRS = $(wildcard queue/examples/*.hpp) $(wildcard locking/*.hpp)
@@ -132,6 +132,10 @@ build/abba_ranked: locking/examples/abba_demo.cpp $(LOCK_HDRS) | build
 
 demo-locking: build/abba_tsan build/abba_ranked
 	bash locking/examples/check_abba_demo.sh
+
+# Codegen claims: release ranked_mutex == std::mutex at -O2/-O3; no TLS guard when checked.
+codegen-locking: | build
+	CXX="$(CXX)" bash locking/examples/check_codegen.sh
 
 # --- Counter: benchmarks ---
 
