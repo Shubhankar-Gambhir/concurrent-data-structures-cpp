@@ -1,7 +1,7 @@
 CXX      ?= g++
 CXXFLAGS  = -std=c++17 -O2 -Wall -Wextra -pthread
 
-.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue bench-queue-smoke bench-queue-elision test-locking test-locking-tsan demo-locking codegen-locking bench-lock-smoke aba-demo clean
+.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue bench-queue-smoke bench-queue-elision test-locking test-locking-tsan demo-locking codegen-locking bench-lock-smoke bench-uncontended-smoke aba-demo clean
 
 # All queue variant headers -- listed as prerequisites so editing any one triggers a rebuild.
 QUEUE_HDRS = $(wildcard queue/examples/*.hpp) $(wildcard locking/*.hpp)
@@ -74,6 +74,22 @@ build/bench_lock_debug: queue/benchmarks/bench_queue.cpp $(QUEUE_HDRS) | build
 	$(CXX) $(LOCK_FLAGS) -Og $< -o $@
 
 LOCK_BENCHES = build/bench_lock_release build/bench_lock_checked build/bench_lock_debug
+
+# Uncontended lock/unlock microbenchmark: the rank check's own cost, which the queue harness
+# cannot resolve (code-placement effects there exceed it). Same three builds.
+build/bench_uncontended_release: locking/benchmarks/bench_uncontended.cpp $(LOCK_HDRS) | build
+	$(CXX) $(LOCK_FLAGS) -O3 -DNDEBUG $< -o $@
+
+build/bench_uncontended_checked: locking/benchmarks/bench_uncontended.cpp $(LOCK_HDRS) | build
+	$(CXX) $(LOCK_FLAGS) -O3 $< -o $@
+
+build/bench_uncontended_debug: locking/benchmarks/bench_uncontended.cpp $(LOCK_HDRS) | build
+	$(CXX) $(LOCK_FLAGS) -Og $< -o $@
+
+UNCONTENDED = build/bench_uncontended_release build/bench_uncontended_checked build/bench_uncontended_debug
+
+bench-uncontended-smoke: $(UNCONTENDED)
+	bash locking/examples/check_bench_uncontended.sh $(UNCONTENDED)
 
 bench-lock-smoke: $(LOCK_BENCHES)
 	bash locking/examples/check_bench_lock.sh $(LOCK_BENCHES)
