@@ -1,0 +1,5 @@
+case,mutex,median_ns,min_ns,max_ns,status
+flat,std,25.35,25.35,25.36,OK
+flat,ranked,30.64,30.64,30.64,OK
+nested,std,25.36,25.35,25.36,OK
+nested,ranked,29.18,29.18,29.19,OK
