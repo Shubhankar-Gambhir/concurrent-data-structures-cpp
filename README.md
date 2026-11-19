@@ -31,6 +31,14 @@ popped value out after releasing the head lock. `build/bench_queue --payload
 `scripts/tables.py` turns the CSVs into markdown tables. Raw results, the
 heap-trim diagnostic and the Compiler Explorer listings are under `results/`.
 
+### [`locking/`](locking/) -- Lock-rank checking
+
+`locking/ranked_mutex.hpp` is a `std::mutex` with a rank and a name: a thread may
+only acquire a mutex ranked lower than everything it already holds, and a
+violation aborts with both lock names the first time it runs. With `NDEBUG` it
+compiles to a plain `std::mutex`. Tests: `make test-locking` (and
+`make test-locking-tsan`).
+
 ## Key findings (Intel Xeon Gold 6130, GCC 11, -O2)
 
 | Variant (32 threads) | ops/sec | vs AtomicCounter |

@@ -1,7 +1,7 @@
 CXX      ?= g++
 CXXFLAGS  = -std=c++17 -O2 -Wall -Wextra -pthread
 
-.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue bench-queue-smoke bench-queue-elision aba-demo clean
+.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue bench-queue-smoke bench-queue-elision test-locking test-locking-tsan aba-demo clean
 
 # All queue variant headers -- listed as prerequisites so editing any one triggers a rebuild.
 QUEUE_HDRS = $(wildcard queue/examples/*.hpp)
@@ -83,6 +83,28 @@ bench-queue-elision: build/bench_queue
 	      printf "%-22s n=8 %8.1f ns  n=4096 %8.1f ns  x%.1f\n", $$1, a[$$1], $$7, r; \
 	      if (!(r > 2)) bad++ } \
 	    END { exit (rows != 5 || bad > 0) }' build/elision8.csv build/elision4096.csv
+
+# --- Locking: ranked_mutex ---
+# Same flags as the locking benchmark builds (see the locking post's methodology).
+LOCK_FLAGS = -std=c++17 -Wall -Wextra -pthread -static-libstdc++ -falign-functions=64 -falign-loops=64
+LOCK_HDRS  = $(wildcard locking/*.hpp)
+
+build/test_ranked_mutex: locking/examples/test_ranked_mutex.cpp $(LOCK_HDRS) | build
+	$(CXX) $(LOCK_FLAGS) -O2 $< -o $@
+
+build/test_ranked_mutex_release: locking/examples/test_ranked_mutex_release.cpp $(LOCK_HDRS) | build
+	$(CXX) $(LOCK_FLAGS) -O2 -DNDEBUG $< -o $@
+
+test-locking: build/test_ranked_mutex build/test_ranked_mutex_release
+	./build/test_ranked_mutex
+	./build/test_ranked_mutex_release
+
+# Threaded cases only: fork-based death tests are not supported under ThreadSanitizer.
+build/test_ranked_mutex_tsan: locking/examples/test_ranked_mutex.cpp $(LOCK_HDRS) | build
+	$(CXX) -std=c++17 -Wall -Wextra -pthread -O1 -g -fsanitize=thread $< -o $@
+
+test-locking-tsan: build/test_ranked_mutex_tsan
+	./build/test_ranked_mutex_tsan --tsan-subset
 
 # --- Counter: benchmarks ---
 
