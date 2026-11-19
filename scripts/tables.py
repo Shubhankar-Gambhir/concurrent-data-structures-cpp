@@ -2,6 +2,7 @@
 #
 # Usage: python3 -I scripts/tables.py results/*.csv --by {mix|n}
 #            --payload {int64|array|string|string-move} [--machine-label LABEL]
+#            [--variants A,B,...]   (columns; default: the five Part 3 queues)
 #
 #   --by mix  one table per payload size: rows = thread mix, columns = variants
 #   --by n    one table per thread mix:   rows = payload size, columns = variants
@@ -63,10 +64,10 @@ def row(label, values):
     return "| " + " | ".join([label] + out) + " |"
 
 
-def table(title, first_col, rows, sources):
+def table(title, first_col, rows, sources, variants):
     lines = [f"**{title}**", "",
-             "| " + " | ".join([first_col] + VARIANTS) + " |",
-             "|" + "---|" * (len(VARIANTS) + 1)]
+             "| " + " | ".join([first_col] + variants) + " |",
+             "|" + "---|" * (len(variants) + 1)]
     lines += rows
     lines += ["", "Source: " + ", ".join(sorted({os.path.basename(p) for p in sources}))]
     return "\n".join(lines) + "\n"
@@ -78,9 +79,11 @@ def main():
     ap.add_argument("--by", choices=["mix", "n"], required=True)
     ap.add_argument("--payload", choices=["int64", "array", "string", "string-move"], required=True)
     ap.add_argument("--machine-label", default="")
+    ap.add_argument("--variants", default=",".join(VARIANTS))
     a = ap.parse_args()
 
     cells, source = load(a.csv, a.payload)
+    variants = a.variants.split(",")
     sizes = sorted({k[0] for k in cells})
     mixes = [m for m in MIXES if any(k[1] == m for k in cells)]
     prefix = f"{a.machine_label}, " if a.machine_label else ""
@@ -89,16 +92,16 @@ def main():
     out = []
     if a.by == "mix":
         for n in sizes:
-            rows = [row(mix_label(m), [cells.get((n, m, v), MISSING) for v in VARIANTS])
-                    for m in mixes if any((n, m, v) in cells for v in VARIANTS)]
+            rows = [row(mix_label(m), [cells.get((n, m, v), MISSING) for v in variants])
+                    for m in mixes if any((n, m, v) in cells for v in variants)]
             srcs = [p for k, p in source.items() if k[0] == n]
-            out.append(table(f"{prefix}{what}, n = {n} bytes (ns/item, median)", "Mix", rows, srcs))
+            out.append(table(f"{prefix}{what}, n = {n} bytes (ns/item, median)", "Mix", rows, srcs, variants))
     else:
         for m in mixes:
-            rows = [row(str(n), [cells.get((n, m, v), MISSING) for v in VARIANTS])
-                    for n in sizes if any((n, m, v) in cells for v in VARIANTS)]
+            rows = [row(str(n), [cells.get((n, m, v), MISSING) for v in variants])
+                    for n in sizes if any((n, m, v) in cells for v in variants)]
             srcs = [p for k, p in source.items() if k[1] == m]
-            out.append(table(f"{prefix}{what}, {mix_label(m)} (ns/item, median)", "n (bytes)", rows, srcs))
+            out.append(table(f"{prefix}{what}, {mix_label(m)} (ns/item, median)", "n (bytes)", rows, srcs, variants))
     sys.stdout.write("\n".join(out))
 
 

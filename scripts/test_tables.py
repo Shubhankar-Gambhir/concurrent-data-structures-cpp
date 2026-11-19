@@ -98,6 +98,12 @@ class Provenance(unittest.TestCase):
         self.assertIn("CRASH(137)", r.stdout)
 
 
+class VariantsOption(unittest.TestCase):
+    def test_variants_option_sets_the_columns(self):
+        rows = render("--by", "mix", "--payload", "array", "--variants", "MutexQueue,MutexQueueRanked")
+        self.assertEqual(cells(rows[0])[1:], ["MutexQueue", "MutexQueueRanked"])
+
+
 class ByN(unittest.TestCase):
     def test_rows_are_payload_sizes(self):
         rows = render("--by", "n", "--payload", "array")
