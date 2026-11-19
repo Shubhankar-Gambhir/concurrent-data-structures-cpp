@@ -1,0 +1,366 @@
+{
+ "inputFilename": "example.cpp",
+ "code": 0,
+ "okToCache": true,
+ "timedOut": false,
+ "stdout": [],
+ "stderr": [],
+ "truncated": false,
+ "execTime": 599,
+ "processExecutionResultTime": 0.0018909983336925507,
+ "instructionSet": "amd64",
+ "compilationOptions": [
+  "-g",
+  "-o",
+  "/app/output.s",
+  "-fno-verbose-asm",
+  "-S",
+  "-fdiagnostics-color=always",
+  "-std=c++17",
+  "-falign-functions=64",
+  "-falign-loops=64",
+  "-O2",
+  "-DNDEBUG",
+  "/app/example.cpp"
+ ],
+ "downloads": [],
+ "tools": [],
+ "asmSize": 76312,
+ "asm": [
+  {
+   "text": "with_std(std::mutex&, int&):",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        pushq   %rbp",
+   "source": {
+    "file": null,
+    "line": 128,
+    "column": 38
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    %rsi, %rbp",
+   "source": {
+    "file": null,
+    "line": 128,
+    "column": 38
+   },
+   "labels": []
+  },
+  {
+   "text": "        pushq   %rbx",
+   "source": {
+    "file": null,
+    "line": 128,
+    "column": 38
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    %rdi, %rbx",
+   "source": {
+    "file": null,
+    "line": 128,
+    "column": 38
+   },
+   "labels": []
+  },
+  {
+   "text": "        subq    $8, %rsp",
+   "source": {
+    "file": null,
+    "line": 128,
+    "column": 38
+   },
+   "labels": []
+  },
+  {
+   "text": "        call    pthread_mutex_lock",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/x86_64-linux-gnu/bits/gthr-default.h",
+    "line": 749,
+    "column": 41
+   },
+   "labels": []
+  },
+  {
+   "text": "        testl   %eax, %eax",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 116,
+    "column": 7
+   },
+   "labels": []
+  },
+  {
+   "text": "        jne     .L5",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 116,
+    "column": 7
+   },
+   "labels": [
+    {
+     "name": ".L5",
+     "range": {
+      "startCol": 17,
+      "endCol": 20
+     }
+    }
+   ]
+  },
+  {
+   "text": "        addl    $1, 0(%rbp)",
+   "source": {
+    "file": null,
+    "line": 130,
+    "column": 5
+   },
+   "labels": []
+  },
+  {
+   "text": "        addq    $8, %rsp",
+   "source": {
+    "file": null,
+    "line": 131,
+    "column": 1
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    %rbx, %rdi",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/x86_64-linux-gnu/bits/gthr-default.h",
+    "line": 779,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        popq    %rbx",
+   "source": {
+    "file": null,
+    "line": 131,
+    "column": 1
+   },
+   "labels": []
+  },
+  {
+   "text": "        popq    %rbp",
+   "source": {
+    "file": null,
+    "line": 131,
+    "column": 1
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     pthread_mutex_unlock",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/x86_64-linux-gnu/bits/gthr-default.h",
+    "line": 779,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": ".L5:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    %eax, %edi",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 117,
+    "column": 22
+   },
+   "labels": []
+  },
+  {
+   "text": "        call    std::__throw_system_error(int)",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 117,
+    "column": 22
+   },
+   "labels": []
+  },
+  {
+   "text": "with_ranked(sync_bench::ranked_mutex&, int&):",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        pushq   %rbp",
+   "source": {
+    "file": null,
+    "line": 133,
+    "column": 55
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    %rsi, %rbp",
+   "source": {
+    "file": null,
+    "line": 133,
+    "column": 55
+   },
+   "labels": []
+  },
+  {
+   "text": "        pushq   %rbx",
+   "source": {
+    "file": null,
+    "line": 133,
+    "column": 55
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    %rdi, %rbx",
+   "source": {
+    "file": null,
+    "line": 133,
+    "column": 55
+   },
+   "labels": []
+  },
+  {
+   "text": "        subq    $8, %rsp",
+   "source": {
+    "file": null,
+    "line": 133,
+    "column": 55
+   },
+   "labels": []
+  },
+  {
+   "text": "        call    pthread_mutex_lock",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/x86_64-linux-gnu/bits/gthr-default.h",
+    "line": 749,
+    "column": 41
+   },
+   "labels": []
+  },
+  {
+   "text": "        testl   %eax, %eax",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 116,
+    "column": 7
+   },
+   "labels": []
+  },
+  {
+   "text": "        jne     .L9",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 116,
+    "column": 7
+   },
+   "labels": [
+    {
+     "name": ".L9",
+     "range": {
+      "startCol": 17,
+      "endCol": 20
+     }
+    }
+   ]
+  },
+  {
+   "text": "        addl    $1, 0(%rbp)",
+   "source": {
+    "file": null,
+    "line": 135,
+    "column": 5
+   },
+   "labels": []
+  },
+  {
+   "text": "        addq    $8, %rsp",
+   "source": {
+    "file": null,
+    "line": 136,
+    "column": 1
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    %rbx, %rdi",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/x86_64-linux-gnu/bits/gthr-default.h",
+    "line": 779,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        popq    %rbx",
+   "source": {
+    "file": null,
+    "line": 136,
+    "column": 1
+   },
+   "labels": []
+  },
+  {
+   "text": "        popq    %rbp",
+   "source": {
+    "file": null,
+    "line": 136,
+    "column": 1
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     pthread_mutex_unlock",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/x86_64-linux-gnu/bits/gthr-default.h",
+    "line": 779,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": ".L9:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    %eax, %edi",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 117,
+    "column": 22
+   },
+   "labels": []
+  },
+  {
+   "text": "        call    std::__throw_system_error(int)",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 117,
+    "column": 22
+   },
+   "labels": []
+  }
+ ],
+ "optOutput": [],
+ "labelDefinitions": {
+  ".L5": 16,
+  ".L9": 34,
+  "with_ranked(sync_bench::ranked_mutex&, int&)": 19,
+  "with_std(std::mutex&, int&)": 1
+ },
+ "parsingTime": 35,
+ "filteredCount": 5141,
+ "popularArguments": {},
+ "queueTime": 65
+}

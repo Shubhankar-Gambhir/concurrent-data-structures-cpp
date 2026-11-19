@@ -1,0 +1,2780 @@
+{
+ "inputFilename": "example.cpp",
+ "code": 0,
+ "okToCache": true,
+ "timedOut": false,
+ "stdout": [],
+ "stderr": [],
+ "truncated": false,
+ "execTime": 370,
+ "processExecutionResultTime": 0.004100000485777855,
+ "instructionSet": "amd64",
+ "compilationOptions": [
+  "-g",
+  "-o",
+  "/app/output.s",
+  "-fno-verbose-asm",
+  "-S",
+  "-fdiagnostics-color=always",
+  "-std=c++17",
+  "-falign-functions=64",
+  "-falign-loops=64",
+  "-O3",
+  "/app/example.cpp"
+ ],
+ "downloads": [],
+ "tools": [],
+ "asmSize": 132156,
+ "asm": [
+  {
+   "text": "with_std(std::mutex&, int&):",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        pushq   %rbp",
+   "source": {
+    "file": null,
+    "line": 128,
+    "column": 38
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    %rsi, %rbp",
+   "source": {
+    "file": null,
+    "line": 128,
+    "column": 38
+   },
+   "labels": []
+  },
+  {
+   "text": "        pushq   %rbx",
+   "source": {
+    "file": null,
+    "line": 128,
+    "column": 38
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    %rdi, %rbx",
+   "source": {
+    "file": null,
+    "line": 128,
+    "column": 38
+   },
+   "labels": []
+  },
+  {
+   "text": "        subq    $8, %rsp",
+   "source": {
+    "file": null,
+    "line": 128,
+    "column": 38
+   },
+   "labels": []
+  },
+  {
+   "text": "        call    pthread_mutex_lock",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/x86_64-linux-gnu/bits/gthr-default.h",
+    "line": 749,
+    "column": 41
+   },
+   "labels": []
+  },
+  {
+   "text": "        testl   %eax, %eax",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 116,
+    "column": 7
+   },
+   "labels": []
+  },
+  {
+   "text": "        jne     .L5",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 116,
+    "column": 7
+   },
+   "labels": [
+    {
+     "name": ".L5",
+     "range": {
+      "startCol": 17,
+      "endCol": 20
+     }
+    }
+   ]
+  },
+  {
+   "text": "        addl    $1, 0(%rbp)",
+   "source": {
+    "file": null,
+    "line": 130,
+    "column": 5
+   },
+   "labels": []
+  },
+  {
+   "text": "        addq    $8, %rsp",
+   "source": {
+    "file": null,
+    "line": 131,
+    "column": 1
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    %rbx, %rdi",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/x86_64-linux-gnu/bits/gthr-default.h",
+    "line": 779,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        popq    %rbx",
+   "source": {
+    "file": null,
+    "line": 131,
+    "column": 1
+   },
+   "labels": []
+  },
+  {
+   "text": "        popq    %rbp",
+   "source": {
+    "file": null,
+    "line": 131,
+    "column": 1
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     pthread_mutex_unlock",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/x86_64-linux-gnu/bits/gthr-default.h",
+    "line": 779,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": ".L5:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    %eax, %edi",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 117,
+    "column": 22
+   },
+   "labels": []
+  },
+  {
+   "text": "        call    std::__throw_system_error(int)",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 117,
+    "column": 22
+   },
+   "labels": []
+  },
+  {
+   "text": ".LC0:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        .string \"ranked_mutex: acquiring \\\"%s\\\" (rank %d) while holding \\\"%s\\\" (rank %d)\\n\"",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": ".LC1:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        .string \"ranked_mutex: more than %d locks held\\n\"",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": ".LC2:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        .string \"ranked_mutex: unlocking \\\"%s\\\" which this thread does not hold\\n\"",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "with_ranked(sync_bench::ranked_mutex&, int&):",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        pushq   %rbp",
+   "source": {
+    "file": null,
+    "line": 133,
+    "column": 55
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    %rsi, %rbp",
+   "source": {
+    "file": null,
+    "line": 133,
+    "column": 55
+   },
+   "labels": []
+  },
+  {
+   "text": "        pushq   %rbx",
+   "source": {
+    "file": null,
+    "line": 133,
+    "column": 55
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    %rdi, %rbx",
+   "source": {
+    "file": null,
+    "line": 133,
+    "column": 55
+   },
+   "labels": []
+  },
+  {
+   "text": "        subq    $8, %rsp",
+   "source": {
+    "file": null,
+    "line": 133,
+    "column": 55
+   },
+   "labels": []
+  },
+  {
+   "text": "        movl    %fs:sync_bench::ranked_mutex::held()::h@tpoff+128, %edi",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 31
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        testl   %edi, %edi",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": []
+  },
+  {
+   "text": "        jle     .L7",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": [
+    {
+     "name": ".L7",
+     "range": {
+      "startCol": 17,
+      "endCol": 20
+     }
+    }
+   ]
+  },
+  {
+   "text": "        movq    %fs:0, %rax",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": []
+  },
+  {
+   "text": "        movslq  %edi, %rdx",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": []
+  },
+  {
+   "text": "        addq    $sync_bench::ranked_mutex::held()::h@tpoff, %rax",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": []
+  },
+  {
+   "text": "        leaq    (%rax,%rdx,8), %rsi",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": []
+  },
+  {
+   "text": "        xorl    %edx, %edx",
+   "source": {
+    "file": null,
+    "line": 63,
+    "column": 29
+   },
+   "labels": []
+  },
+  {
+   "text": ".L14:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movq    %rdx, %rcx",
+   "source": {
+    "file": null,
+    "line": 65,
+    "column": 13
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    (%rax), %rdx",
+   "source": {
+    "file": null,
+    "line": 65,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        testq   %rcx, %rcx",
+   "source": {
+    "file": null,
+    "line": 65,
+    "column": 13
+   },
+   "labels": []
+  },
+  {
+   "text": "        jne     .L9",
+   "source": {
+    "file": null,
+    "line": 65,
+    "column": 13
+   },
+   "labels": [
+    {
+     "name": ".L9",
+     "range": {
+      "startCol": 17,
+      "endCol": 20
+     }
+    }
+   ]
+  },
+  {
+   "text": "        addq    $8, %rax",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": []
+  },
+  {
+   "text": "        cmpq    %rax, %rsi",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": []
+  },
+  {
+   "text": "        jne     .L14",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": [
+    {
+     "name": ".L14",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L13:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        testq   %rdx, %rdx",
+   "source": {
+    "file": null,
+    "line": 66,
+    "column": 9
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L15",
+   "source": {
+    "file": null,
+    "line": 66,
+    "column": 9
+   },
+   "labels": [
+    {
+     "name": ".L15",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L11:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    40(%rbx), %ecx",
+   "source": {
+    "file": null,
+    "line": 66,
+    "column": 34
+   },
+   "labels": []
+  },
+  {
+   "text": "        movl    40(%rdx), %r9d",
+   "source": {
+    "file": null,
+    "line": 66,
+    "column": 51
+   },
+   "labels": []
+  },
+  {
+   "text": "        cmpl    %r9d, %ecx",
+   "source": {
+    "file": null,
+    "line": 66,
+    "column": 31
+   },
+   "labels": []
+  },
+  {
+   "text": "        jge     .L87",
+   "source": {
+    "file": null,
+    "line": 66,
+    "column": 31
+   },
+   "labels": [
+    {
+     "name": ".L87",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L15:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        cmpl    $16, %edi",
+   "source": {
+    "file": null,
+    "line": 111,
+    "column": 9
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L88",
+   "source": {
+    "file": null,
+    "line": 111,
+    "column": 9
+   },
+   "labels": [
+    {
+     "name": ".L88",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L7:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movq    %rbx, %rdi",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/x86_64-linux-gnu/bits/gthr-default.h",
+    "line": 749,
+    "column": 41
+   },
+   "labels": []
+  },
+  {
+   "text": "        call    pthread_mutex_lock",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/x86_64-linux-gnu/bits/gthr-default.h",
+    "line": 749,
+    "column": 41
+   },
+   "labels": []
+  },
+  {
+   "text": "        testl   %eax, %eax",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 116,
+    "column": 7
+   },
+   "labels": []
+  },
+  {
+   "text": "        jne     .L89",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 116,
+    "column": 7
+   },
+   "labels": [
+    {
+     "name": ".L89",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        movslq  %fs:sync_bench::ranked_mutex::held()::h@tpoff+128, %rdx",
+   "source": {
+    "file": null,
+    "line": 73,
+    "column": 15
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        movq    %rbx, %fs:sync_bench::ranked_mutex::held()::h@tpoff(,%rdx,8)",
+   "source": {
+    "file": null,
+    "line": 73,
+    "column": 20
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 27,
+      "endCol": 68
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        leal    1(%rdx), %ecx",
+   "source": {
+    "file": null,
+    "line": 73,
+    "column": 16
+   },
+   "labels": []
+  },
+  {
+   "text": "        movl    %ecx, %fs:sync_bench::ranked_mutex::held()::h@tpoff+128",
+   "source": {
+    "file": null,
+    "line": 73,
+    "column": 16
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 27,
+      "endCol": 68
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        addl    $1, 0(%rbp)",
+   "source": {
+    "file": null,
+    "line": 135,
+    "column": 5
+   },
+   "labels": []
+  },
+  {
+   "text": "        movl    %fs:sync_bench::ranked_mutex::held()::h@tpoff+128, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 22
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        testl   %edx, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        jle     .L17",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L17",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $1, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+8, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L21",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L21",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $2, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+16, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L22",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L22",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $3, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+24, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L23",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L23",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $4, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+32, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L24",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L24",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $5, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+40, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L25",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L25",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $6, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+48, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L26",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L26",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $7, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+56, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L27",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L27",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $8, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+64, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L28",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L28",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $9, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+72, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L29",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L29",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $10, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+80, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L30",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L30",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $11, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+88, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L31",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L31",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $12, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+96, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L32",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L32",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $13, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+104, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L33",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L33",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $14, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+112, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L34",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L34",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpl    $15, %edx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %fs:sync_bench::ranked_mutex::held()::h@tpoff+120, %rbx",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        je      .L35",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L35",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        movl    $16, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": ".L17:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        cmpl    %edx, %eax",
+   "source": {
+    "file": null,
+    "line": 88,
+    "column": 9
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L19",
+   "source": {
+    "file": null,
+    "line": 88,
+    "column": 9
+   },
+   "labels": [
+    {
+     "name": ".L19",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L18:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        subl    $1, %edx",
+   "source": {
+    "file": null,
+    "line": 92,
+    "column": 22
+   },
+   "labels": []
+  },
+  {
+   "text": "        cltq",
+   "source": {
+    "file": null,
+    "line": 92,
+    "column": 16
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    %rbx, %rdi",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/x86_64-linux-gnu/bits/gthr-default.h",
+    "line": 779,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        movl    %edx, %fs:sync_bench::ranked_mutex::held()::h@tpoff+128",
+   "source": {
+    "file": null,
+    "line": 92,
+    "column": 16
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 27,
+      "endCol": 68
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        movslq  %edx, %rdx",
+   "source": {
+    "file": null,
+    "line": 92,
+    "column": 27
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    %fs:sync_bench::ranked_mutex::held()::h@tpoff(,%rdx,8), %rdx",
+   "source": {
+    "file": null,
+    "line": 92,
+    "column": 27
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 21,
+      "endCol": 62
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        movq    %rdx, %fs:sync_bench::ranked_mutex::held()::h@tpoff(,%rax,8)",
+   "source": {
+    "file": null,
+    "line": 92,
+    "column": 16
+   },
+   "labels": [
+    {
+     "name": "sync_bench::ranked_mutex::held()::h@tpoff",
+     "range": {
+      "startCol": 27,
+      "endCol": 68
+     },
+     "target": "sync_bench::ranked_mutex::held()::h"
+    }
+   ]
+  },
+  {
+   "text": "        addq    $8, %rsp",
+   "source": {
+    "file": null,
+    "line": 136,
+    "column": 1
+   },
+   "labels": []
+  },
+  {
+   "text": "        popq    %rbx",
+   "source": {
+    "file": null,
+    "line": 136,
+    "column": 1
+   },
+   "labels": []
+  },
+  {
+   "text": "        popq    %rbp",
+   "source": {
+    "file": null,
+    "line": 136,
+    "column": 1
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     pthread_mutex_unlock",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/x86_64-linux-gnu/bits/gthr-default.h",
+    "line": 779,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": ".L90:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        cmpq    %rax, %rsi",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L20",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": [
+    {
+     "name": ".L20",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L86:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movq    (%rax), %rdx",
+   "source": {
+    "file": null,
+    "line": 65,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": ".L9:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    40(%rcx), %r10d",
+   "source": {
+    "file": null,
+    "line": 65,
+    "column": 35
+   },
+   "labels": []
+  },
+  {
+   "text": "        addq    $8, %rax",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": []
+  },
+  {
+   "text": "        cmpl    %r10d, 40(%rdx)",
+   "source": {
+    "file": null,
+    "line": 65,
+    "column": 35
+   },
+   "labels": []
+  },
+  {
+   "text": "        jge     .L90",
+   "source": {
+    "file": null,
+    "line": 65,
+    "column": 35
+   },
+   "labels": [
+    {
+     "name": ".L90",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        cmpq    %rax, %rsi",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": []
+  },
+  {
+   "text": "        je      .L13",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": [
+    {
+     "name": ".L13",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": "        movq    %rdx, %rcx",
+   "source": {
+    "file": null,
+    "line": 65,
+    "column": 76
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L86",
+   "source": {
+    "file": null,
+    "line": 65,
+    "column": 76
+   },
+   "labels": [
+    {
+     "name": ".L86",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L20:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movq    %rcx, %rdx",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L11",
+   "source": {
+    "file": null,
+    "line": 64,
+    "column": 27
+   },
+   "labels": [
+    {
+     "name": ".L11",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L19:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movq    48(%rbx), %rdx",
+   "source": {
+    "file": null,
+    "line": 89,
+    "column": 25
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    stderr(%rip), %rdi",
+   "source": {
+    "file": null,
+    "line": 89,
+    "column": 25
+   },
+   "labels": []
+  },
+  {
+   "text": "        movl    $.LC2, %esi",
+   "source": {
+    "file": null,
+    "line": 89,
+    "column": 25
+   },
+   "labels": [
+    {
+     "name": ".LC2",
+     "range": {
+      "startCol": 18,
+      "endCol": 22
+     }
+    }
+   ]
+  },
+  {
+   "text": "        xorl    %eax, %eax",
+   "source": {
+    "file": null,
+    "line": 89,
+    "column": 25
+   },
+   "labels": []
+  },
+  {
+   "text": "        call    fprintf",
+   "source": {
+    "file": null,
+    "line": 89,
+    "column": 25
+   },
+   "labels": []
+  },
+  {
+   "text": "        call    abort",
+   "source": {
+    "file": null,
+    "line": 90,
+    "column": 23
+   },
+   "labels": []
+  },
+  {
+   "text": ".L21:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $1, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L22:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $2, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L23:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $3, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L24:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $4, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L25:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $5, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L26:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $6, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L27:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $7, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L28:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $8, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L29:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $9, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L30:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $10, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L31:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $11, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L32:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $12, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L33:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $13, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L34:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $14, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 43
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L35:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    $15, %eax",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": []
+  },
+  {
+   "text": "        jmp     .L18",
+   "source": {
+    "file": null,
+    "line": 87,
+    "column": 24
+   },
+   "labels": [
+    {
+     "name": ".L18",
+     "range": {
+      "startCol": 17,
+      "endCol": 21
+     }
+    }
+   ]
+  },
+  {
+   "text": ".L88:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movq    stderr(%rip), %rdi",
+   "source": {
+    "file": null,
+    "line": 112,
+    "column": 25
+   },
+   "labels": []
+  },
+  {
+   "text": "        movl    $16, %edx",
+   "source": {
+    "file": null,
+    "line": 112,
+    "column": 25
+   },
+   "labels": []
+  },
+  {
+   "text": "        movl    $.LC1, %esi",
+   "source": {
+    "file": null,
+    "line": 112,
+    "column": 25
+   },
+   "labels": [
+    {
+     "name": ".LC1",
+     "range": {
+      "startCol": 18,
+      "endCol": 22
+     }
+    }
+   ]
+  },
+  {
+   "text": "        xorl    %eax, %eax",
+   "source": {
+    "file": null,
+    "line": 112,
+    "column": 25
+   },
+   "labels": []
+  },
+  {
+   "text": "        call    fprintf",
+   "source": {
+    "file": null,
+    "line": 112,
+    "column": 25
+   },
+   "labels": []
+  },
+  {
+   "text": "        call    abort",
+   "source": {
+    "file": null,
+    "line": 113,
+    "column": 23
+   },
+   "labels": []
+  },
+  {
+   "text": ".L87:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movq    48(%rbx), %rax",
+   "source": {
+    "file": null,
+    "line": 67,
+    "column": 25
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    48(%rdx), %r8",
+   "source": {
+    "file": null,
+    "line": 67,
+    "column": 25
+   },
+   "labels": []
+  },
+  {
+   "text": "        movl    $.LC0, %esi",
+   "source": {
+    "file": null,
+    "line": 67,
+    "column": 25
+   },
+   "labels": [
+    {
+     "name": ".LC0",
+     "range": {
+      "startCol": 18,
+      "endCol": 22
+     }
+    }
+   ]
+  },
+  {
+   "text": "        movq    stderr(%rip), %rdi",
+   "source": {
+    "file": null,
+    "line": 67,
+    "column": 25
+   },
+   "labels": []
+  },
+  {
+   "text": "        movq    %rax, %rdx",
+   "source": {
+    "file": null,
+    "line": 67,
+    "column": 25
+   },
+   "labels": []
+  },
+  {
+   "text": "        xorl    %eax, %eax",
+   "source": {
+    "file": null,
+    "line": 67,
+    "column": 25
+   },
+   "labels": []
+  },
+  {
+   "text": "        call    fprintf",
+   "source": {
+    "file": null,
+    "line": 67,
+    "column": 25
+   },
+   "labels": []
+  },
+  {
+   "text": "        call    abort",
+   "source": {
+    "file": null,
+    "line": 69,
+    "column": 23
+   },
+   "labels": []
+  },
+  {
+   "text": ".L89:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        movl    %eax, %edi",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 117,
+    "column": 22
+   },
+   "labels": []
+  },
+  {
+   "text": "        call    std::__throw_system_error(int)",
+   "source": {
+    "file": "/cefs/22/22e6cdc013c8541ce3d1548e_consolidated/compilers_c++_x86_gcc_13.4.0/include/c++/13.4.0/bits/std_mutex.h",
+    "line": 117,
+    "column": 22
+   },
+   "labels": []
+  },
+  {
+   "text": "sync_bench::ranked_mutex::held()::h:",
+   "source": null,
+   "labels": []
+  },
+  {
+   "text": "        .zero   136",
+   "source": null,
+   "labels": []
+  }
+ ],
+ "optOutput": [],
+ "labelDefinitions": {
+  ".L5": 16,
+  ".LC0": 19,
+  ".LC1": 21,
+  ".LC2": 23,
+  ".L14": 39,
+  ".L13": 47,
+  ".L11": 50,
+  ".L15": 55,
+  ".L7": 58,
+  ".L17": 134,
+  ".L18": 137,
+  ".L90": 149,
+  ".L86": 152,
+  ".L9": 154,
+  ".L20": 163,
+  ".L19": 166,
+  ".L21": 173,
+  ".L22": 176,
+  ".L23": 179,
+  ".L24": 182,
+  ".L25": 185,
+  ".L26": 188,
+  ".L27": 191,
+  ".L28": 194,
+  ".L29": 197,
+  ".L30": 200,
+  ".L31": 203,
+  ".L32": 206,
+  ".L33": 209,
+  ".L34": 212,
+  ".L35": 215,
+  ".L88": 218,
+  ".L87": 225,
+  ".L89": 234,
+  "with_ranked(sync_bench::ranked_mutex&, int&)": 25,
+  "sync_bench::ranked_mutex::held()::h": 237,
+  "with_std(std::mutex&, int&)": 1
+ },
+ "parsingTime": 38,
+ "filteredCount": 8467,
+ "popularArguments": {},
+ "queueTime": 6
+}
