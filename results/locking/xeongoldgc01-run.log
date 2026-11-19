@@ -1,1 +1,6 @@
 2026-11-19T00:40:12-08:00 start results/locking/xeongoldgc01-9b43818-release.csv
+2026-11-19T00:52:32-08:00 done  results/locking/xeongoldgc01-9b43818-release.csv
+2026-11-19T00:52:32-08:00 start results/locking/xeongoldgc01-9b43818-checked.csv
+2026-11-19T00:58:46-08:00 done  results/locking/xeongoldgc01-9b43818-checked.csv
+2026-11-19T00:58:46-08:00 start results/locking/xeongoldgc01-9b43818-debug.csv
+2026-11-19T01:11:57-08:00 done  results/locking/xeongoldgc01-9b43818-debug.csv
