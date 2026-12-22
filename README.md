@@ -33,11 +33,30 @@ heap-trim diagnostic and the Compiler Explorer listings are under `results/`.
 
 ### [`locking/`](locking/) -- Lock-rank checking
 
-`locking/ranked_mutex.hpp` is a `std::mutex` with a rank and a name: a thread may
-only acquire a mutex ranked lower than everything it already holds, and a
-violation aborts with both lock names the first time it runs. With `NDEBUG` it
-compiles to a plain `std::mutex`. Tests: `make test-locking` (and
-`make test-locking-tsan`).
+[`ranked_mutex`](locking/ranked_mutex.hpp) checks each blocking acquisition
+against the lowest rank the thread holds. A violation aborts with both lock
+names. `try_lock()` skips the check but records successful acquisitions.
+Define `NDEBUG` consistently across translation units to compile out the checks.
+
+```bash
+make test-locking test-locking-tsan demo-locking codegen-locking
+make bench-lock-smoke bench-uncontended-smoke
+scripts/run_locking.sh
+for mode in release checked debug; do
+    ./build/bench_uncontended_$mode
+done
+```
+
+The smoke tests build all six benchmark binaries. The queue sweep runs one
+process per configuration and writes CSVs under `results/locking/`. The
+uncontended binaries print nanoseconds per lock/unlock pair to stdout.
+
+[Recorded results](results/locking/): the Xeon Gold 6130 runs used GCC 13.4.0.
+The [ARM files](results/locking/arm/) are two independent sweeps on 16-core
+Neoverse-N1 instances with glibc 2.39 and GCC 13.3.0. Instance 1 used Ubuntu's
+`13.3.0-6ubuntu2~24.04.1` package and instance 2 used `13.3.0-6ubuntu2~24.04.2`.
+Both ran revision `55c44f1`. Compare `*Ranked` rows in the checked and release
+CSVs to see the effect of enabling rank checks at `-O3`.
 
 ## Key findings (Intel Xeon Gold 6130, GCC 11, -O2)
 

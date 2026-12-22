@@ -1,0 +1,17 @@
+variant,payload,n,push,producers,consumers,median_ns,min_ns,max_ns,status
+MutexQueue,int64,8,copy,1,1,218.52,191.51,220.87,OK
+MutexQueue,int64,8,copy,4,4,447.12,411.23,455.84,OK
+MutexQueue,int64,8,copy,16,16,487.62,469.71,521.34,OK
+MutexQueue,int64,8,copy,15,1,240.08,228.67,271.86,OK
+TwoLockQueue,int64,8,copy,1,1,346.94,331.42,347.04,OK
+TwoLockQueue,int64,8,copy,4,4,505.82,469.28,533.70,OK
+TwoLockQueue,int64,8,copy,16,16,634.63,615.05,680.95,OK
+TwoLockQueue,int64,8,copy,15,1,426.36,387.27,460.09,OK
+MutexQueueRanked,int64,8,copy,1,1,197.47,172.97,200.20,OK
+MutexQueueRanked,int64,8,copy,4,4,443.98,412.56,446.47,OK
+MutexQueueRanked,int64,8,copy,16,16,560.46,545.76,581.33,OK
+MutexQueueRanked,int64,8,copy,15,1,243.74,234.96,259.06,OK
+TwoLockQueueRanked,int64,8,copy,1,1,374.83,364.03,378.52,OK
+TwoLockQueueRanked,int64,8,copy,4,4,400.46,375.90,415.81,OK
+TwoLockQueueRanked,int64,8,copy,16,16,617.32,556.51,640.77,OK
+TwoLockQueueRanked,int64,8,copy,15,1,405.96,359.91,413.11,OK

@@ -1,7 +1,0 @@
-variant,payload,n,push,producers,consumers,median_ns,min_ns,max_ns,status
-MutexQueue,int64,8,copy,1,1,233.41,225.73,237.57,OK
-MutexQueue,int64,8,copy,4,4,550.72,549.60,561.92,OK
-MutexQueue,int64,8,copy,16,16,619.09,594.42,629.10,OK
-MutexQueue,int64,8,copy,15,1,335.32,330.69,339.49,OK
-TwoLockQueue,int64,8,copy,1,1,981.32,971.29,1017.09,OK
-TwoLockQueue,int64,8,copy,4,4,1188.74,1182.44,1189.80,OK
