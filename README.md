@@ -94,6 +94,12 @@ Neoverse-N1 instances with glibc 2.39 and GCC 13.3.0. Instance 1 used Ubuntu's
 Both ran revision `55c44f1`. Compare `*Ranked` rows in the checked and release
 CSVs to see the effect of enabling rank checks at `-O3`.
 
+The condition-variable sweep is
+[`xeongoldgc01-055b5d5-wait.csv`](results/locking/xeongoldgc01-055b5d5-wait.csv): Xeon Gold
+6130, GCC 13.4.0, glibc 2.28, revision `055b5d5`, one row per process and seven processes
+per configuration. Compare medians across the seven. In release builds `any` and
+`any_ranked` run the same instructions, so the gap between them is the noise floor.
+
 ## Key findings (Intel Xeon Gold 6130, GCC 11, -O2)
 
 | Variant (32 threads) | ops/sec | vs AtomicCounter |

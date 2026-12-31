@@ -1,0 +1,4 @@
+rounds=7 --cpus 0,2
+ed3fadc1ea3d1e3e69b8d7bb21c455cf886fa4e9 ranked_mutex.hpp
+28d427d4c2428ccd3d1372fd90b3f438d4ca5592 ranked_condition_variable.hpp
+137250faf11f7fd15cd684f830a684b2ecdc788c bench_wait.cpp
