@@ -38,16 +38,52 @@ against the lowest rank the thread holds. A violation aborts with both lock
 names. `try_lock()` skips the check but records successful acquisitions.
 Define `NDEBUG` consistently across translation units to compile out the checks.
 
+[`ranked_condition_variable`](locking/ranked_condition_variable.hpp) accepts a
+`std::unique_lock<sync_bench::ranked_mutex>` for `wait`, `wait_for` and `wait_until`.
+It checks the order **before releasing the mutex**, not just on reacquisition.
+An already-true predicate skips the check because no lock is released.
+
+```cpp
+#include "locking/ranked_condition_variable.hpp"
+
+sync_bench::ranked_mutex a{20, "A"}, b{10, "B"};
+sync_bench::ranked_condition_variable cv;
+bool ready = false;  // protected by b
+
+void wait_for_ready() {
+    std::unique_lock outer(a);
+    std::unique_lock inner(b);
+    cv.wait(inner, [] { return ready; });
+}
+
+void signal_ready() {
+    std::lock_guard guard(b);
+    ready = true;
+    cv.notify_all();
+}
+```
+
+Waiting on `outer` while holding `inner` would require reacquiring rank 20
+while holding rank 10, so a checked build aborts before sleeping. Waiting on
+`inner` preserves rank order but can still hang if the notifier needs `a`.
+
+The wrapper waits on a native `std::condition_variable`, so concurrent waiters must all use
+the same mutex. With `NDEBUG` a wait makes the same calls as the native one.
+`ranked_mutex` also works with `std::condition_variable_any`, but that checks the order only
+on reacquisition, and it locks an internal mutex on every wait and notify, in release builds
+too. [`bench_wait`](locking/benchmarks/bench_wait.cpp) measures both.
+
 ```bash
 make test-locking test-locking-tsan demo-locking codegen-locking
-make bench-lock-smoke bench-uncontended-smoke
+make bench-lock-smoke bench-uncontended-smoke bench-wait-smoke
 scripts/run_locking.sh
+scripts/run_wait.sh          # about 11 minutes on the Xeon; needs CPUs 0 and 2 idle
 for mode in release checked debug; do
     ./build/bench_uncontended_$mode
 done
 ```
 
-The smoke tests build all six benchmark binaries. The queue sweep runs one
+The smoke tests build all nine benchmark binaries. The queue sweep runs one
 process per configuration and writes CSVs under `results/locking/`. The
 uncontended binaries print nanoseconds per lock/unlock pair to stdout.
 

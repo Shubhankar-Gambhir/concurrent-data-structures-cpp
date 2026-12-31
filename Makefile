@@ -1,7 +1,7 @@
 CXX      ?= g++
 CXXFLAGS  = -std=c++17 -O2 -Wall -Wextra -pthread
 
-.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue bench-queue-smoke bench-queue-elision test-locking test-locking-tsan demo-locking codegen-locking bench-lock-smoke bench-uncontended-smoke aba-demo clean
+.PHONY: all test test-modern bench bench-modern test-queue test-queue-tsan test-queue-asan bench-queue bench-queue-smoke bench-queue-elision test-locking test-locking-tsan demo-locking codegen-locking bench-lock-smoke bench-uncontended-smoke bench-wait-smoke aba-demo clean
 
 # All queue variant headers -- listed as prerequisites so editing any one triggers a rebuild.
 QUEUE_HDRS = $(wildcard queue/examples/*.hpp) $(wildcard locking/*.hpp)
@@ -90,6 +90,21 @@ UNCONTENDED = build/bench_uncontended_release build/bench_uncontended_checked bu
 
 bench-uncontended-smoke: $(UNCONTENDED)
 	bash locking/examples/check_bench_uncontended.sh $(UNCONTENDED)
+
+# Condition-variable waits: native, condition_variable_any and the rank-checked wrapper.
+build/bench_wait_release: locking/benchmarks/bench_wait.cpp $(LOCK_HDRS) | build
+	$(CXX) $(LOCK_FLAGS) -O3 -DNDEBUG $< -o $@
+
+build/bench_wait_checked: locking/benchmarks/bench_wait.cpp $(LOCK_HDRS) | build
+	$(CXX) $(LOCK_FLAGS) -O3 $< -o $@
+
+build/bench_wait_debug: locking/benchmarks/bench_wait.cpp $(LOCK_HDRS) | build
+	$(CXX) $(LOCK_FLAGS) -Og $< -o $@
+
+WAIT_BENCHES = build/bench_wait_release build/bench_wait_checked build/bench_wait_debug
+
+bench-wait-smoke: $(WAIT_BENCHES)
+	bash locking/examples/check_bench_wait.sh $(WAIT_BENCHES)
 
 bench-lock-smoke: $(LOCK_BENCHES)
 	bash locking/examples/check_bench_lock.sh $(LOCK_BENCHES)

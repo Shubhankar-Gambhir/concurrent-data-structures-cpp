@@ -25,4 +25,27 @@ done
 $CXX $FLAGS -O3 -S -o build/codegen-O3-checked.s $SRC
 check "-O3 checked: no thread_local init guard" '! grep -q "_ZGV" build/codegen-O3-checked.s'
 
+# 3. with NDEBUG, a wait through ranked_condition_variable makes the same calls as one through
+#    std::condition_variable and adds no atomic instruction; a checked build calls the rank
+#    diagnostic as well (so the comparison can fail)
+WAIT_SRC=locking/examples/codegen_probe_wait.cpp
+NATIVE=_Z11wait_nativeRSt18condition_variableRSt11unique_lockISt5mutexERb
+RANKED=_Z11wait_rankedRN10sync_bench25ranked_condition_variableERSt11unique_lockINS_12ranked_mutexEERb
+calls() { body "$1" "$2" | awk '$1 == "call" || ($1 == "jmp" && $2 ~ /^_/) { print $2 }' | sort -u; }
+for o in O2 O3; do
+    $CXX $FLAGS -$o -DNDEBUG -S -o build/codegen-wait-$o-release.s $WAIT_SRC || fails=$((fails + 1))
+    check "-$o release: wait_ranked calls what wait_native calls" \
+        '[ -n "$(calls build/codegen-wait-$o-release.s $NATIVE)" ] && \
+         [ "$(calls build/codegen-wait-$o-release.s $NATIVE)" = \
+           "$(calls build/codegen-wait-$o-release.s $RANKED)" ]'
+    check "-$o release: wait_ranked has no atomic instruction" \
+        'body build/codegen-wait-$o-release.s $RANKED | \
+         awk "{ n++ } \$1 == \"lock\" || \$1 ~ /^xchg/ { bad++ } END { exit !(n > 0 && !bad) }"'
+done
+$CXX $FLAGS -O3 -S -o build/codegen-wait-O3-checked.s $WAIT_SRC || fails=$((fails + 1))
+check "-O3 checked: wait_ranked calls more than wait_native" \
+    '[ -n "$(calls build/codegen-wait-O3-checked.s $RANKED)" ] && \
+     [ "$(calls build/codegen-wait-O3-checked.s $NATIVE)" != \
+       "$(calls build/codegen-wait-O3-checked.s $RANKED)" ]'
+
 [ "$fails" = 0 ] && echo "CODEGEN OK" || { echo "$fails FAILED"; exit 1; }

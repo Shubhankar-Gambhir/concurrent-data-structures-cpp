@@ -41,6 +41,8 @@ public:
     ranked_mutex(const ranked_mutex&) = delete;
     ranked_mutex& operator=(const ranked_mutex&) = delete;
 
+    friend class ranked_condition_variable;     // waits on _m directly
+
 #ifdef NDEBUG
     ranked_mutex(int /*rank*/, const char* /*name*/) {}
 
@@ -59,15 +61,8 @@ private:
     const char* name() const { return _name; }
 
     void lock() {
+        check_rank(/*waiting=*/false);
         Held& h = held();
-        const ranked_mutex* lowest = nullptr;
-        for (int i = 0; i < h.n; ++i)
-            if (lowest == nullptr || h.m[i]->_rank < lowest->_rank) lowest = h.m[i];
-        if (lowest != nullptr && _rank >= lowest->_rank) {
-            std::fprintf(stderr, "ranked_mutex: acquiring \"%s\" (rank %d) while holding \"%s\" (rank %d)\n",
-                         _name, _rank, lowest->_name, lowest->_rank);
-            std::abort();
-        }
         check_capacity(h);
         _m.lock();
         h.m[h.n++] = this;
@@ -105,6 +100,24 @@ private:
     static Held& held() {
         thread_local Held h;
         return h;
+    }
+
+    // A wait will reacquire this mutex while still holding all the others.
+    // Ordinary lock() must include this mutex to catch recursive locking.
+    void check_rank(bool waiting) const {
+        const Held& h = held();
+        const ranked_mutex* lowest = nullptr;
+        for (int i = 0; i < h.n; ++i) {
+            const auto* m = h.m[i];
+            if (waiting && m == this) continue;
+            if (lowest == nullptr || m->_rank < lowest->_rank) lowest = m;
+        }
+        if (lowest != nullptr && _rank >= lowest->_rank) {
+            std::fprintf(stderr, "%s \"%s\" (rank %d) while holding \"%s\" (rank %d)\n",
+                         waiting ? "ranked_condition_variable: waiting on" : "ranked_mutex: acquiring",
+                         _name, _rank, lowest->_name, lowest->_rank);
+            std::abort();
+        }
     }
 
     static void check_capacity(const Held& h) {

@@ -2,7 +2,9 @@
 // storage must compile out, leaving a plain std::mutex. Build: make test-locking
 
 #include "../ranked_mutex.hpp"
+#include "../ranked_condition_variable.hpp"
 
+#include <chrono>
 #include <cstdio>
 #include <mutex>
 
@@ -21,6 +23,12 @@ int main() {
     a.lock();          // the wrong order: checked builds abort here, release builds don't
     a.unlock();
     b.unlock();
-    std::printf("ranked_mutex (release build):\n  [inverted_order_unchecked  ] OK\n\nALL PASS (0 failures)\n");
+    ranked_condition_variable cv;
+    std::unique_lock outer(a);
+    std::lock_guard inner(b);
+    if (cv.wait_for(outer, std::chrono::milliseconds(1), [] { return false; }) || !outer.owns_lock())
+        return 1;
+    std::printf("ranked_mutex (release build):\n  [inverted_order_unchecked  ] OK\n"
+                "  [outer_wait_unchecked      ] OK\n\nALL PASS (0 failures)\n");
     return 0;
 }

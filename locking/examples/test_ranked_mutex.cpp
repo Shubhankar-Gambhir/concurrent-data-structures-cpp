@@ -9,8 +9,10 @@
 // cases in-process instead (fork is not supported under ThreadSanitizer).
 
 #include "../ranked_mutex.hpp"
+#include "../ranked_condition_variable.hpp"
 
 #include <atomic>
+#include <chrono>
 #include <condition_variable>
 #include <csignal>
 #include <cstdio>
@@ -98,6 +100,26 @@ static bool cv_any_roundtrip() {
     return ok;
 }
 
+// The notifier needs only B and cannot set ready until wait has released B.
+static bool wait_on_inner() {
+    // Avoid reusing cv_any_roundtrip's stack addresses in TSan's lock-order graph.
+    static ranked_mutex a{20, "A"}, b{10, "B"};
+    ranked_condition_variable cv;
+    bool ready = false;
+    std::unique_lock outer(a);
+    std::unique_lock inner(b);
+    std::thread notifier([&] {
+        {
+            std::lock_guard l(b);
+            ready = true;
+        }
+        cv.notify_one();
+    });
+    while (!ready) cv.wait(inner);
+    notifier.join();
+    return outer.owns_lock() && inner.owns_lock() && ready;
+}
+
 // Held lists are per thread: T1 holding B (10) must not stop T2 from locking A (20).
 static bool threads_are_independent() {
     ranked_mutex a{20, "A"}, b{10, "B"};
@@ -138,6 +160,7 @@ int main(int argc, char** argv) {
     if (argc > 1 && std::strcmp(argv[1], "--tsan-subset") == 0) {
         std::printf("ranked_mutex threaded cases (in-process):\n");
         report("cv_any_roundtrip", cv_any_roundtrip());
+        report("wait_on_inner", wait_on_inner());
         report("threads_are_independent", threads_are_independent());
         report("stress_consistent_order", stress_consistent_order());
     } else {
@@ -199,6 +222,86 @@ int main(int argc, char** argv) {
             a.lock(); b.lock(); b.unlock(); a.unlock();
             return true;
         });
+        using namespace std::chrono_literals;
+        using Clock = std::chrono::steady_clock;
+        const char* wait_error = "waiting on \"A\" (rank 20) while holding \"B\" (rank 10)";
+        expect_abort("wait_before_sleep", [] {
+            ranked_mutex a{20, "A"}, b{10, "B"};
+            ranked_condition_variable cv;
+            std::unique_lock outer(a);
+            std::unique_lock inner(b);
+            // Neither thread could make progress if the waiter released A and kept B.
+            bool ready = false;
+            std::thread notifier([&] {
+                std::lock_guard x(a);
+                std::lock_guard y(b);
+                ready = true;
+                cv.notify_all();
+            });
+            cv.wait(outer, [&] { return ready; });
+            notifier.join();
+        }, wait_error);
+        expect_abort("wait_for_outer", [] {
+            ranked_mutex a{20, "A"}, b{10, "B"};
+            ranked_condition_variable cv;
+            std::unique_lock outer(a);
+            std::lock_guard inner(b);
+            cv.wait_for(outer, 1ms);
+        }, wait_error);
+        expect_abort("wait_until_after_try_lock", [] {
+            ranked_mutex a{20, "A"}, b{10, "B"};
+            ranked_condition_variable cv;
+            std::lock_guard inner(b);
+            std::unique_lock outer(a, std::try_to_lock);
+            if (!outer.owns_lock()) std::_Exit(3);
+            cv.wait_until(outer, Clock::now() + 1ms, [] { return false; });
+        }, wait_error);
+        expect_ok("wait_ready_keeps_outer", [] {
+            ranked_mutex a{20, "A"}, b{10, "B"};
+            ranked_condition_variable cv;
+            std::unique_lock outer(a);
+            std::lock_guard inner(b);
+            auto ready = [] { return true; };
+            cv.wait(outer, ready);
+            return cv.wait_for(outer, 1ms, ready) && cv.wait_until(outer, Clock::now(), ready)
+                && outer.owns_lock();
+        });
+        expect_ok("wait_timeout_relocks", [] {
+            ranked_mutex a{20, "A"};
+            ranked_condition_variable cv;
+            std::unique_lock lock(a);
+            auto deadline = Clock::now() + 1ms;
+            while (cv.wait_until(lock, deadline) != std::cv_status::timeout) {}
+            return lock.owns_lock() && !cv.wait_for(lock, 1ms, [] { return false; })
+                && lock.owns_lock();
+        });
+        expect_abort("wait_without_lock", [] {
+            ranked_mutex a{20, "A"};
+            ranked_condition_variable cv;
+            std::unique_lock lock(a, std::defer_lock);
+            cv.wait(lock);
+        }, "ranked_condition_variable: waiting without holding the mutex");
+        // The caller must own the mutex exactly once afterwards, also when a predicate throws
+        // after a real wait. A second unlock would go unnoticed, so another thread probes it.
+        expect_ok("wait_keeps_lock", [] {
+            ranked_mutex a{20, "A"};
+            ranked_condition_variable cv;
+            std::unique_lock lock(a);
+            auto locked = [&] {
+                bool got = false;
+                std::thread([&] { if ((got = a.try_lock())) a.unlock(); }).join();
+                return !got;
+            };
+            cv.wait_for(lock, 1ms);
+            const bool after_wait = locked();
+            int calls = 0;
+            bool threw = false;
+            try {
+                cv.wait_for(lock, 1ms, [&] { if (++calls == 2) throw 1; return false; });
+            } catch (int) { threw = true; }
+            return after_wait && threw && locked() && lock.owns_lock();
+        });
+        expect_ok("wait_on_inner", wait_on_inner);
         expect_ok("cv_any_roundtrip", cv_any_roundtrip);
         expect_ok("threads_are_independent", threads_are_independent);
         expect_ok("stress_consistent_order", stress_consistent_order);
